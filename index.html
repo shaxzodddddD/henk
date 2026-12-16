@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Henk — Global Super-App & Hyper-Ecosystem</title>
+    <meta name="description" content="Henk: 20 ta asosiy bo'lim va 100 ta innovatsion funksiyani birlashtirgan kelajak ijtimoiy tarmog'i va Super-App ekotizimi.">
+    <meta name="google-site-verification" content="SIZNING_GOOGLE_SEARCH_CONSOLE_KODINGIZ" />
+    
+    <!-- Open Graph / SEO -->
+    <meta property="og:title" content="Henk — Global Super-App Ecosystem">
+    <meta property="og:description" content="Ijtimoiy tarmoq, Fintech, AI Neural Hub, Marketplace va Metaverse bir joyda.">
+    <meta property="og:type" content="website">
+
+    <style>
+        :root {
+            --bg-primary: #090b10;
+            --bg-secondary: #11151f;
+            --bg-card: #161b28;
+            --bg-hover: #1e2536;
+            --accent-blue: #2563eb;
+            --accent-purple: #8b5cf6;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #262f45;
+            --gradient-brand: linear-gradient(135deg, #2563eb 0%, #8b5cf6 50%, #10b981 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-purple); }
+
+        /* Left Sidebar - 20 Sections */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--gradient-brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 22px;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-badge {
+            font-size: 10px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-emerald);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .nav-search {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-search input {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .nav-search input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .nav-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: all 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--bg-hover);
+            color: var(--text-main);
+        }
+
+        .nav-item.active {
+            border-left: 3px solid var(--accent-purple);
+            background: linear-gradient(90deg, rgba(139,92,246,0.15) 0%, transparent 100%);
+        }
+
+        .nav-item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-count {
+            font-size: 11px;
+            background: var(--bg-primary);
+            padding: 2px 6px;
+            border-radius: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Main Workspace */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Top Bar */
+        .topbar {
+            height: 68px;
+            background: rgba(17, 21, 31, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .top-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-val {
+            font-weight: 700;
+            color: var(--accent-emerald);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-brand);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-hover);
+        }
+
+        /* Content Area */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+            padding: 24px;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Section Banner */
+        .hero-card {
+            background: linear-gradient(135deg, #161b28 0%, #1e1b4b 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .hero-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 650px;
+            line-height: 1.5;
+        }
+
+        /* Interactive Composer (Post / AI / Pay) */
+        .composer-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 24px;
+        }
+
+        .composer-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .c-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .c-tab.active {
+            background: var(--bg-hover);
+            color: var(--accent-blue);
+        }
+
+        .composer-box textarea {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            color: var(--text-main);
+            resize: none;
+            height: 80px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .composer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .composer-tools {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tool-chip {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .tool-chip:hover {
+            color: var(--text-main);
+            border-color: var(--accent-purple);
+        }
+
+        /* 100 Features Matrix Grid */
+        .features-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .f-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .f-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-purple);
+            background: rgba(139, 92, 246, 0.12);
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        .f-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 8px var(--accent-emerald);
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .feature-card p {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 14px;
+        }
+
+        .f-action {
+            width: 100%;
+            padding: 7px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .f-action:hover {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        /* Live Feed Section */
+        .feed-post {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--gradient-brand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .post-body {
+            font-size: 14px;
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 16px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .post-actions span {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .post-actions span:hover {
+            color: var(--text-main);
+        }
+
+        /* Right Panel - Fintech & AI Widgets */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .widget-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .widget-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wallet-balance {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 1px solid #334155;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .wallet-amount {
+            font-size: 26px;
+            font-weight: 800;
+            margin: 6px 0;
+            color: #fff;
+        }
+
+        .revenue-bar {
+            height: 8px;
+            background: var(--bg-primary);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            margin: 10px 0;
+        }
+
+        .ai-chat-box {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px;
+            height: 180px;
+            overflow-y: auto;
+            font-size: 12.5px;
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ai-msg {
+            background: var(--bg-secondary);
+            padding: 8px 10px;
+            border-radius: 8px;
+            line-height: 1.4;
+        }
+
+        .ai-input-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .ai-input-group input {
+            flex: 1;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 10px;
+            color: #fff;
+            font-size: 12.5px;
+            outline: none;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .modal-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            padding: 24px;
+        }
+
+        @media (max-width: 1100px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .right-panel { display: none; }
+        }
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR: 20 ECOSYSTEM SECTIONS -->
+    <aside class="sidebar">
+        <div class="brand-header">
+            <div class="brand-logo">H</div>
+            <div>
+                <div class="brand-title">Henk <span class="brand-badge">SUPER-APP</span></div>
+                <div style="font-size: 11px; color: var(--text-muted);">20 Bo'lim • 100 Funksiya</div>
+            </div>
+        </div>
+
+        <div class="nav-search">
+            <input type="text" id="sectionSearch" placeholder="Bo'lim yoki funksiyani qidirish..." onkeyup="filterEcosystem()">
+        </div>
+
+        <div class="nav-list" id="navList">
+            <!-- JavaScript orqali 20 ta bo'lim avtomatik yuklanadi -->
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-wrapper">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="top-stats">
+                <div class="stat-pill">
+                    <span>Oylik Maqsad:</span>
+                    <span class="stat-val">$100,000,000,000</span>
+                </div>
+                <div class="stat-pill">
+                    <span>Faol Modullar:</span>
+                    <span class="stat-val" style="color: var(--accent-purple);">20 / 20</span>
+                </div>
+                <div class="stat-pill">
+                    <span>Funksiyalar:</span>
+                    <span class="stat-val" style="color: var(--accent-blue);">100 / 100</span>
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button class="btn btn-outline" onclick="openModal('Henk Pay Tezkor O\'tkazma', 'P2P kripto va fiat o\'tkazmalar 0% komissiya bilan ishga tushirildi.')">💳 Henk Pay</button>
+                <button class="btn btn-primary" onclick="openModal('Henk Gold VIP', 'Barcha 100 ta neyrotarmoq va bulutli funksiyalarga cheksiz kirish faollashtirildi.')">⚡ Henk VIP</button>
+            </div>
+        </header>
+
+        <!-- CONTENT GRID -->
+        <div class="content-grid">
+            <main>
+                <!-- HERO BANNER -->
+                <div class="hero-card" id="sectionBanner">
+                    <h1 id="activeSectionTitle">Barcha Ekotizim Bo'limlari (20 ta Bo'lim / 100 ta Funksiya)</h1>
+                    <p id="activeSectionDesc">Henk — ijtimoiy tarmoq, Fintech, Sun'iy Intellekt, E-Commerce, Cloud Gaming va B2B yechimlarni birlashtiruvchi yagona raqamli ekotizim.</p>
+                </div>
+
+                <!-- INTERACTIVE SUPER-COMPOSER -->
+                <div class="composer-box">
+                    <div class="composer-tabs">
+                        <button class="c-tab active" onclick="setComposerMode('post', this)">📝 AI Smart Post</button>
+                        <button class="c-tab" onclick="setComposerMode('market', this)">🛍️ 1-Click Mahsulot</button>
+                        <button class="c-tab" onclick="setComposerMode('pay', this)">💸 P2P To'lov / Donat</button>
+                        <button class="c-tab" onclick="setComposerMode('code', this)">💻 Mini-App / Kod</button>
+                    </div>
+                    <textarea id="postInput" placeholder="Henk tarmog'ida nima yangilik? AI yordamida post, mahsulot yoki smart-kontrakt yarating..."></textarea>
+                    <div class="composer-footer">
+                        <div class="composer-tools">
+                            <span class="tool-chip" onclick="aiEnhancePost()">✨ AI Yaxshilash</span>
+                            <span class="tool-chip" onclick="addTag('#HenkEcosystem')">🌐 #HenkEcosystem</span>
+                            <span class="tool-chip" onclick="addTag('💰 Escrow Himoyalangan')">🛡️ Escrow</span>
+                            <span class="tool-chip" onclick="addTag('🎥 8K Live')">🎥 8K Stream</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="publishPost()">Nashr qilish</button>
+                    </div>
+                </div>
+
+                <!-- 100 FEATURES GRID -->
+                <div class="features-header">
+                    <h2 style="font-size: 18px;" id="gridCounterTitle">Ekotizim Funksiyalari (100 ta)</h2>
+                    <button class="btn btn-outline" onclick="selectSection('ALL')">Barchasini ko'rsatish</button>
+                </div>
+                <div class="features-grid" id="featuresGrid">
+                    <!-- 100 ta funksiya JS orqali render qilinadi -->
+                </div>
+
+                <!-- LIVE SOCIAL FEED -->
+                <h2 style="font-size: 18px; margin-bottom: 14px;">Henk Live Lenta</h2>
+                <div id="feedContainer">
+                    <div class="feed-post">
+                        <div class="post-header">
+                            <div class="post-author">
+                                <div class="avatar">SX</div>
+                                <div>
+                                    <div style="font-weight: 700; font-size: 14px;">Shaxzod Xakimov <span style="color: var(--accent-blue);">✔</span></div>
+                                    <div style="font-size: 11.5px; color: var(--text-muted);">Asoschi • Hozirgina • Henk Neural Hub</div>
+                                </div>
+                            </div>
+                            <span class="brand-badge">Rasmiy</span>
+                        </div>
+                        <div class="post-body">
+                            Henk Super-App ekotizimining 20 ta bo'limi va 100 ta innovatsion funksiyasi ishga tushirildi! Fintech, AI, Marketplace va ijtimoiy tarmoq endi bitta platformada.
+                        </div>
+                        <div class="post-actions">
+                            <span onclick="this.innerHTML='❤️ Yoqdi (1.2M)'">🤍 Yoqdi (1.2M)</span>
+                            <span>💬 Izohlar (48.5K)</span>
+                            <span>🚀 Ulashish</span>
+                            <span style="color: var(--accent-emerald);" onclick="openModal('Tezkor Donat', 'Muallif hamyoniga 10 USDT yuborildi!')">💎 Donat yuborish</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- RIGHT PANEL: FINTECH & AI ASSISTANT -->
+            <aside class="right-panel">
+                <!-- HENK PAY WALLET -->
+                <div class="widget-card">
+                    <div class="widget-title">
+                        <span>💳 Henk Pay & Fintech</span>
+                        <span style="font-size: 11px; color: var(--accent-emerald);">● Faol</span>
+                    </div>
+                    <div class="wallet-balance">
+                        <div style="font-size: 12px; color: var(--text-muted);">Umumiy Balans (Fiat + Crypto)</div>
+                        <div class="wallet-amount" id="walletDisplay">$24,850.00</div>
+                        <div style="font-size: 11.5px; color: var(--accent-emerald);">+14.8% bu oyda (Staking Pool)</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                        <button class="btn btn-primary" style="justify-content: center;" onclick="simulateTransfer()">O'tkazma</button>
+                        <button class="btn btn-outline" style="justify-content: center;" onclick="openModal('Virtual Karta', 'Henk Visa/Mastercard virtual kartangiz yaratildi.')">Karta ochish</button>
+                    </div>
+                </div>
+
+                <!-- $100B/MONTH REVENUE MODEL -->
+                <div class="widget-card">
+                    <div class="widget-title">
+                        <span>📊 Monetizatsiya ($100B/oy)</span>
+                    </div>
+                    <div class="revenue-bar">
+                        <div style="width: 35%; background: #2563eb;" title="Fintech 35%"></div>
+                        <div style="width: 25%; background: #8b5cf6;" title="AdTech 25%"></div>
+                        <div style="width: 20%; background: #10b981;" title="E-Commerce 20%"></div>
+                        <div style="width: 10%; background: #f59e0b;" title="VIP 10%"></div>
+                        <div style="width: 10%; background: #ec4899;" title="Cloud API 10%"></div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; margin-top: 10px;">
+                        <div style="display:flex; justify-content:space-between;"><span>🔵 Fintech & Payments</span><strong>35% ($35B)</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span>🟣 AdTech B2B Engine</span><strong>25% ($25B)</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span>🟢 E-Commerce & Market</span><strong>20% ($20B)</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span>🟡 Subscriptions VIP</span><strong>10% ($10B)</strong></div>
+                        <div style="display:flex; justify-content:space-between;"><span>🌸 Cloud Compute & API</span><strong>10% ($10B)</strong></div>
+                    </div>
+                </div>
+
+                <!-- HENK AI NEURAL HUB -->
+                <div class="widget-card">
+                    <div class="widget-title">
+                        <span>🧠 Henk AI Assistant</span>
+                    </div>
+                    <div class="ai-chat-box" id="aiChatBox">
+                        <div class="ai-msg">Salom! Men Henk Neural Hub AI yordamchisiman. 20 ta bo'lim va 100 ta funksiyani boshqarishda yordam beraman.</div>
+                    </div>
+                    <div class="ai-input-group">
+                        <input type="text" id="aiPrompt" placeholder="AI ga buyruq bering..." onkeypress="if(event.key==='Enter') askHenkAI()">
+                        <button class="btn btn-primary" onclick="askHenkAI()">➤</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- UNIVERSAL ACTION MODAL -->
+    <div class="modal-overlay" id="actionModal" onclick="if(event.target===this) closeModal()">
+        <div class="modal-box">
+            <h3 id="modalTitle" style="margin-bottom: 10px; font-size: 18px;">Modul Ishga Tushirildi</h3>
+            <p id="modalDesc" style="color: var(--text-muted); font-size: 14px; line-height: 1.5; margin-bottom: 20px;"></p>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button class="btn btn-primary" onclick="closeModal()">Tushunarli</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 20 TA BO'LIM VA 100 TA FUNKSIYA MA'LUMOTLAR BAZASI
+        const henkEcosystem = [
+            {
+                id: 1, icon: "🌐", name: "Henk Social & Feed",
+                desc: "Kayfiyatga moslashuvchi aqlli lenta, interaktiv storislar va jonli trendlar xaritasi.",
+                features: [
+                    { num: 1, title: "AI Smart Feed", info: "Foydalanuvchi kayfiyatiga moslashuvchi algoritmik lenta." },
+                    { num: 2, title: "Interactive Stories 2.0", info: "Mini-o'yinlar va jonli so'rovnomalarga ega storislar." },
+                    { num: 3, title: "Henk Pulse", info: "Yaqin atrofdagi trendlar va tadbirlarning jonli xaritasi." },
+                    { num: 4, title: "Multi-Format Posts", info: "Matn, 3D-modellar, ovozli xabar va kod bloklarini qo'llab-quvvatlash." },
+                    { num: 5, title: "Smart Filtering", info: "Spam va toksik kontentni AI orqali chuqur filtrlash." }
+                ]
+            },
+            {
+                id: 2, icon: "💬", name: "Messenger & Spatial Calls",
+                desc: "End-to-end shifrlangan xabarlar, 3D ovozli qo'ng'iroqlar va 100+ tilda sinxron tarjimon.",
+                features: [
+                    { num: 6, title: "Encrypted Core", info: "P2P end-to-end shifrlangan xabarlar va qo'ng'iroqlar." },
+                    { num: 7, title: "Spatial Audio Video Calls", info: "Videoqo'ng'iroqlarda 3D ovoz va AR-effektlar." },
+                    { num: 8, title: "Real-Time AI Translator", info: "Ovoz va matnni 100+ tilga bir zumda sinxron tarjima qilish." },
+                    { num: 9, title: "Voice Channels", info: "Hamjamiyatlar uchun doimiy ovozli xonalar." },
+                    { num: 10, title: "Automated Message Queues", info: "Rejalashtirilgan va triggerli avtomatik xabarlar." }
+                ]
+            },
+            {
+                id: 3, icon: "🪪", name: "Identity & Biometrics",
+                desc: "3D avatarlar, markazlashmagan shaxsni tasdiqlash va raqamli ko'nikmalar portfoliosi.",
+                features: [
+                    { num: 11, title: "Dynamic Avatar System", info: "Foto va video asosida generatsiya qilinadigan 3D-avatarlar." },
+                    { num: 12, title: "Soulbound Verification", info: "Shaxsni markazlashmagan holda tasdiqlash tizimi." },
+                    { num: 13, title: "Skill Matrix", info: "Ko'nikma va yutuqlarning raqamli portfoliosi." },
+                    { num: 14, title: "Reputation Score", info: "Ekotizim ichidagi ishonch reytingi." },
+                    { num: 15, title: "Privacy Shield", info: "Profilning har bir qismini ko'rinishini moslashuvchan boshqarish." }
+                ]
+            },
+            {
+                id: 4, icon: "🎬", name: "Media & Video Platform",
+                desc: "Vertikal qisqa videolar, 8K jonli efirlar, interaktiv kino va AI video montaj studiyasi.",
+                features: [
+                    { num: 16, title: "Shorts / Reels Engine", info: "Tezkor qayta ishlashga ega qisqa vertikal videolar." },
+                    { num: 17, title: "4K/8K Live Streaming", info: "Ultra-past kechikishli striming platformasi." },
+                    { num: 18, title: "Interactive Cinema", info: "Syujetni tomoshabinlar tanlaydigan interaktiv shoular." },
+                    { num: 19, title: "Music & Audio Space", info: "Musiqa strimingi va podkast studiyasi." },
+                    { num: 20, title: "AI Video Co-Creator", info: "Videokliplarni avtomatik montaj va generatsiya qilish." }
+                ]
+            },
+            {
+                id: 5, icon: "🧠", name: "AI Neural Hub",
+                desc: "Shaxsiy AI assistent, kod generatori, ovoz klonlash va AI agentlar birjasi.",
+                features: [
+                    { num: 21, title: "Henk Assistant", info: "Har bir suhbatda shaxsiy AI yordamchi." },
+                    { num: 22, title: "AI Code & Creator Lab", info: "Kod, UI-komponentlar va matnlar generatori." },
+                    { num: 23, title: "Neural Voice Cloning", info: "Kontentni shaxsiy ovoz kloni orqali ovozlashtirish." },
+                    { num: 24, title: "Prompt Market", info: "Samarali promptlar va AI-agentlar birjasi." },
+                    { num: 25, title: "Auto-Summary", info: "Uzun postlar, videolar va chatlarning qisqa mazmuni." }
+                ]
+            },
+            {
+                id: 6, icon: "💳", name: "Henk Pay & Fintech",
+                desc: "Multivalyuta hamyon, komissiyasiz P2P o'tkazmalar, mikrokreditlar va staking.",
+                features: [
+                    { num: 26, title: "Global Wallet", info: "Fiat va kriptovalyutalarni birlashtiruvchi hamyon." },
+                    { num: 27, title: "Instant P2P Transfers", info: "Chat ichida komissiyasiz tezkor pul o'tkazmalari." },
+                    { num: 28, title: "Virtual & Physical Cards", info: "Raqamli va plastik kartalar chiqarish." },
+                    { num: 29, title: "Henk Micro-Loans", info: "AI skoring va tezkor mikrokreditlar ajratish." },
+                    { num: 30, title: "Staking & Yield Pool", info: "Investitsiya va passiv daromad vositalari." }
+                ]
+            },
+            {
+                id: 7, icon: "🛍️", name: "Market & Commerce",
+                desc: "Postlardan to'g'ridan-to'g'ri xarid, 1-Click Dropshipping, AR kiyib ko'rish va Escrow.",
+                features: [
+                    { num: 31, title: "Social Marketplace", info: "Postlar va jonli efirlardan to'g'ridan-to'g'ri xarid." },
+                    { num: 32, title: "1-Click Dropshipping Engine", info: "Yetkazib beruvchilar bilan integratsiya va avto-buyurtma." },
+                    { num: 33, title: "AR Fitting Room", info: "Kiyim va buyumlarni AR orqali kiyib ko'rish." },
+                    { num: 34, title: "Live Auction Platform", info: "Jonli efirdagi onlayn auksionlar." },
+                    { num: 35, title: "Escrow Guarantee Service", info: "Foydalanuvchilar o'rtasidagi xavfsiz savdo kafolati." }
+                ]
+            },
+            {
+                id: 8, icon: "🎮", name: "Gaming & Metaverse",
+                desc: "Yuklab olmasdan o'ynaladigan bulutli o'yinlar, Metaverse xonalar va kibersport turnirlari.",
+                features: [
+                    { num: 36, title: "Cloud Gaming Portal", info: "Og'ir o'yinlarni yuklab olmasdan ilovada ishga tushirish." },
+                    { num: 37, title: "Play-to-Earn Mechanics", info: "O'yinlardagi faollik uchun mukofot tizimi." },
+                    { num: 38, title: "Metaverse World Builders", info: "Virtual xonalar va olamlar konstruktori." },
+                    { num: 39, title: "Esports Tournaments", info: "Mukofot jamg'armasiga ega avtomatik turnirlar." },
+                    { num: 40, title: "NFT / Asset Trading", info: "O'yin ichidagi buyumlar savdosi." }
+                ]
+            },
+            {
+                id: 9, icon: "📢", name: "Ads & Enterprise Engine",
+                desc: "B2B giper-targeting, AI reklama generatori, CPA tarmoq va bloggerlar birjasi.",
+                features: [
+                    { num: 41, title: "Hyper-Targeted B2B Engine", info: "Xulq-atvor va qiziqishlar bo'yicha aniq targeting." },
+                    { num: 42, title: "AI Ad Generator", info: "Reklama kreativlari va matnlarini avtomatik yaratish." },
+                    { num: 43, title: "CPA / Affiliate Network", info: "Arbitraj va hamkorlik dasturlari tarmog'i." },
+                    { num: 44, title: "Predictive ROI Analytics", info: "Reklama samaradorligini oldindan bashorat qilish." },
+                    { num: 45, title: "Influencer Sponsorship Market", info: "Bloggerlardan to'g'ridan-to'g'ri reklama sotib olish birjasi." }
+                ]
+            },
+            {
+                id: 10, icon: "💼", name: "Work & Freelance",
+                desc: "AI saralashga ega frilans birjasi, B2B ishchi maydonlar va 1-klik shartnomalar.",
+                features: [
+                    { num: 46, title: "Gig & Task Board", info: "AI ijrochi tanlashga ega frilans birjasi." },
+                    { num: 47, title: "B2B Project Workspaces", info: "Jamoaviy ishchi maydonlar va vazifalar doskasi." },
+                    { num: 48, title: "Verified Freelancer Badges", info: "Mutaxassis malakasini avtomatik tekshirish." },
+                    { num: 49, title: "Contract & Invoice System", info: "1 klikda shartnoma va invoyslar yaratish." },
+                    { num: 50, title: "Global Talent Search", info: "Butun dunyo bo'ylab mutaxassislarni aqlli qidirish." }
+                ]
+            },
+            {
+                id: 11, icon: "🎓", name: "Education & Academy",
+                desc: "Qisqa interaktiv kurslar, shaxsiy AI repetitor va raqamli sertifikatlar reyestri.",
+                features: [
+                    { num: 51, title: "Interactive Micro-Courses", info: "Qisqa video va testlar formatidagi kurslar." },
+                    { num: 52, title: "AI Tutor", info: "Barcha fanlar bo'yicha shaxsiy AI repetitor." },
+                    { num: 53, title: "Certificate Registry", info: "Himoyalangan raqamli sertifikatlar berish." },
+                    { num: 54, title: "Live Classrooms", info: "Interaktiv doskali vebinar xonalari." },
+                    { num: 55, title: "Peer-to-Peer Mentorship", info: "Mentorlik va maslahatlar platformasi." }
+                ]
+            },
+            {
+                id: 12, icon: "🏛️", name: "Communities & DAO",
+                desc: "Yopiq VIP klublar, DAO ovoz berish tizimi, AI moderatsiya va kraudfanding.",
+                features: [
+                    { num: 56, title: "Token-Gated Clubs", info: "Obuna yoki token orqali kiriladigan yopiq klublar." },
+                    { num: 57, title: "DAO Governance", info: "Yangi funksiyalar rivoji uchun ovoz berish tizimi." },
+                    { num: 58, title: "Sub-Community Portals", info: "Tematik guruhlarning ierarxik tuzilmasi." },
+                    { num: 59, title: "Auto-Moderation Bots", info: "Post va izohlarni AI orqali moderatsiya qilish." },
+                    { num: 60, title: "Community Crowdfunding", info: "Loyihalar uchun jamoaviy mablag' yig'ish." }
+                ]
+            },
+            {
+                id: 13, icon: "⌚", name: "Smart Hardware & IoT",
+                desc: "Aqlli soatlar, Smart Home boshqaruvi, IoT qurilmalar API va avtomobil rejimi.",
+                features: [
+                    { num: 61, title: "Wearable Sync", info: "Fitnes-braslet va smart-soatlar bilan sinxronizatsiya." },
+                    { num: 62, title: "Smart Home Control", info: "Aqlli uyni to'g'ridan-to'g'ri messenjerdan boshqarish." },
+                    { num: 63, title: "Edge Microcontroller API", info: "IoT qurilmalarni ulash uchun maxsus API." },
+                    { num: 64, title: "Health & Fitness Tracker", info: "Faollik va salomatlik monitoringi." },
+                    { num: 65, title: "Car Play / Android Auto", info: "Avtomobillar uchun moslashtirilgan interfeys." }
+                ]
+            },
+            {
+                id: 14, icon: "🛡️", name: "Cyber-Security & Vault",
+                desc: "Biometrik kirish, anti-fishing qalqoni, shifrlangan fayl ombori va tezkor bloklash.",
+                features: [
+                    { num: 66, title: "Biometric Auth", info: "FaceID, barmoq izi yoki ovoz orqali kirish." },
+                    { num: 67, title: "Anti-Phishing Shield", info: "Barcha tashqi havolalarni real vaqtda tekshirish." },
+                    { num: 68, title: "Encrypted File Vault", info: "Shifrlangan bulutli fayl ombori." },
+                    { num: 69, title: "Emergency Lock", info: "Akkauntni bitta buyruq bilan favqulodda bloklash." },
+                    { num: 70, title: "Decentralized Storage", info: "Zaxira nusxalarni taqsimlangan holda saqlash." }
+                ]
+            },
+            {
+                id: 15, icon: "☁️", name: "Cloud Compute & API",
+                desc: "Mini-App freymvork, Open API, AI hisoblash quvvatlari va serverless xosting.",
+                features: [
+                    { num: 71, title: "Mini-App Framework", info: "Tashqi veb-ilovalarni ichkarida yaratish platformasi." },
+                    { num: 72, title: "Open API & Webhooks", info: "Tashqi infratuzilmani integratsiya qilish API." },
+                    { num: 73, title: "Compute Power Sharing", info: "AI vazifalar uchun hisoblash quvvatlarini ulashish." },
+                    { num: 74, title: "Developer Marketplace", info: "Plaginlar va skriptlar do'koni." },
+                    { num: 75, title: "Serverless Hosting", info: "Henk infratuzilmasida mini-ilovalar xostingi." }
+                ]
+            },
+            {
+                id: 16, icon: "🏙️", name: "Real Estate & Local",
+                desc: "Geo-xizmatlar bozori, ko'chmas mulk ijarasi, chiptalar, taksi va 3D oflayn xarita.",
+                features: [
+                    { num: 76, title: "Geo-Location Marketplace", info: "Yaqin atrofdagi xizmat va mutaxassislarni topish." },
+                    { num: 77, title: "Real Estate Rentals", info: "Ko'chmas mulkni bron qilish va ijaraga olish." },
+                    { num: 78, title: "Local Events & Ticketing", info: "Tadbirlarga chiptalar sotish tizimi." },
+                    { num: 79, title: "Ride-Sharing & Delivery", info: "Ekotizim ichida taksi chaqirish va yetkazib berish." },
+                    { num: 80, title: "Interactive Offline Map", info: "Chegirmalar va obyektlarga ega 3D shahar xaritasi." }
+                ]
+            },
+            {
+                id: 17, icon: "💞", name: "Dating & Social Match",
+                desc: "Psixotip bo'yicha AI moslik, audio-uchrashuvlar va faqat tasdiqlangan profillar.",
+                features: [
+                    { num: 81, title: "Neural Compatibility Match", info: "Qadriyatlar va psixotip bo'yicha juftlik tanlash." },
+                    { num: 82, title: "Speed Dating Audio Rooms", info: "Tezkor audio-tanishuv xonalari." },
+                    { num: 83, title: "Verified Profiles Only", info: "Feyklarsiz, to'liq tasdiqlangan profillar hududi." },
+                    { num: 84, title: "Joint Events Planner", info: "Tadbirlarga birgalikda borishni rejalashtirish." },
+                    { num: 85, title: "Icebreaker AI", info: "Suhbatni boshlash uchun qiziqarli mavzular generatori." }
+                ]
+            },
+            {
+                id: 18, icon: "🚀", name: "Venture & Launchpad",
+                desc: "Startaplar launchpadi, sindikat investitsiyalar, patent himoyasi va Cap-Table.",
+                features: [
+                    { num: 86, title: "Startup Launchpad", info: "Yangi texnologik startaplarni ishga tushirish maydoni." },
+                    { num: 87, title: "Syndicated Angel Investments", info: "Jamoaviy sindikat investitsiyalar kiritish." },
+                    { num: 88, title: "IP & Patent Vault", info: "Intellektual mulkni ro'yxatdan o'tkazish va himoyalash." },
+                    { num: 89, title: "Pitch Rooms", info: "Investorlar oldida yopiq startap taqdimotlari." },
+                    { num: 90, title: "Cap-Table Management", info: "Ulushlar va investorlarni avtomatik hisobga olish." }
+                ]
+            },
+            {
+                id: 19, icon: "📈", name: "Analytics & BI",
+                desc: "Biznes dashboard, raqobatchilar razvedkasi, issiqlik xaritalari va CRM integratsiya.",
+                features: [
+                    { num: 91, title: "Enterprise Dashboard", info: "Maqsadli auditoriyaning chuqur tahlili." },
+                    { num: 92, title: "Competitor Intelligence", info: "Bozordagi raqobatchilar trendlarini kuzatish." },
+                    { num: 93, title: "Heatmaps & Behavior Tracker", info: "Kliklar va e'tibor xaritasi." },
+                    { num: 94, title: "Automated CRM Integration", info: "Chatlardan lidlarni to'g'ridan-to'g'ri boshqarish." },
+                    { num: 95, title: "Custom Data Exports", info: "Hisobotlarni Excel, PDF va JSON formatida yuklash." }
+                ]
+            },
+            {
+                id: 20, icon: "👑", name: "Subscription & VIP",
+                desc: "Henk Gold statusi, reklamasiz rejim, 24/7 shaxsiy qo'llab-quvvatlash va cheksiz bulut.",
+                features: [
+                    { num: 96, title: "Henk Gold / VIP Status", info: "Kengaytirilgan funksional va eksklyuziv nishon." },
+                    { num: 97, title: "Zero-Ads Mode", info: "Reklamalarni to'liq o'chirish rejimi." },
+                    { num: 98, title: "Priority Support", info: "24/7 shaxsiy tezkor qo'llab-quvvatlash." },
+                    { num: 99, title: "Unlimited Cloud Space", info: "Media-kontent uchun cheksiz bulutli xotira." },
+                    { num: 100, title: "Exclusive Alpha Features", info: "Yangi neyrotarmoq modullariga erta kirish." }
+                ]
+            }
+        ];
+
+        let currentSectionId = 'ALL';
+        let currentBalance = 24850.00;
+
+        // Render Sidebar Navigation (20 Sections)
+        function renderSidebar() {
+            const navList = document.getElementById('navList');
+            navList.innerHTML = `
+                <div class="nav-item ${currentSectionId === 'ALL' ? 'active' : ''}" onclick="selectSection('ALL')">
+                    <div class="nav-item-left"><span>🌌</span> <span>Barcha 20 ta Bo'lim</span></div>
+                    <span class="nav-count">100</span>
+                </div>
+            `;
+
+            henkEcosystem.forEach(sec => {
+                const isActive = currentSectionId === sec.id ? 'active' : '';
+                navList.innerHTML += `
+                    <div class="nav-item ${isActive}" onclick="selectSection(${sec.id})">
+                        <div class="nav-item-left"><span>${sec.icon}</span> <span>${sec.id}. ${sec.name}</span></div>
+                        <span class="nav-count">${sec.features.length}</span>
+                    </div>
+                `;
+            });
+        }
+
+        // Render Features Grid (up to 100 features)
+        function renderFeatures(filterText = '') {
+            const grid = document.getElementById('featuresGrid');
+            grid.innerHTML = '';
+            let count = 0;
+
+            const sectionsToRender = currentSectionId === 'ALL' 
+                ? henkEcosystem 
+                : henkEcosystem.filter(s => s.id === currentSectionId);
+
+            sectionsToRender.forEach(sec => {
+                sec.features.forEach(feat => {
+                    const matchText = (feat.title + ' ' + feat.info + ' ' + sec.name).toLowerCase();
+                    if (!filterText || matchText.includes(filterText.toLowerCase())) {
+                        count++;
+                        grid.innerHTML += `
+                            <div class="feature-card">
+                                <div>
+                                    <div class="f-top">
+                                        <span class="f-num">#${feat.num} • ${sec.name}</span>
+                                        <span class="f-status" title="Faol modul"></span>
+                                    </div>
+                                    <h3>${feat.title}</h3>
+                                    <p>${feat.info}</p>
+                                </div>
+                                <button class="f-action" onclick="launchFeature('${feat.title}', '${feat.info}', '${sec.name}')">
+                                    ⚡ Ishga tushirish
+                                </button>
+                            </div>
+                        `;
+                    }
+                });
+            });
+
+            document.getElementById('gridCounterTitle').innerText = `Ekotizim Funksiyalari (${count} ta faol)`;
+        }
+
+        function selectSection(id) {
+            currentSectionId = id;
+            renderSidebar();
+            renderFeatures(document.getElementById('sectionSearch').value);
+
+            if (id === 'ALL') {
+                document.getElementById('activeSectionTitle').innerText = "Barcha Ekotizim Bo'limlari (20 ta Bo'lim / 100 ta Funksiya)";
+                document.getElementById('activeSectionDesc').innerText = "Henk — ijtimoiy tarmoq, Fintech, Sun'iy Intellekt, E-Commerce, Cloud Gaming va B2B yechimlarni birlashtiruvchi yagona raqamli ekotizim.";
+            } else {
+                const sec = henkEcosystem.find(s => s.id === id);
+                document.getElementById('activeSectionTitle').innerText = `${sec.icon} ${sec.id}-Bo'lim: ${sec.name}`;
+                document.getElementById('activeSectionDesc').innerText = sec.desc;
+            }
+        }
+
+        function filterEcosystem() {
+            const val = document.getElementById('sectionSearch').value;
+            renderFeatures(val);
+        }
+
+        function launchFeature(title, info, sectionName) {
+            openModal(`⚡ ${title} (${sectionName})`, `${info}<br><br><strong style="color:#10b981;">Holat:</strong> API ulanish tayyor • Real-vaqt rejimida ishlamoqda.`);
+        }
+
+        // Composer Functions
+        function setComposerMode(mode, el) {
+            document.querySelectorAll('.c-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            const input = document.getElementById('postInput');
+            if (mode === 'post') input.placeholder = "Henk tarmog'ida nima yangilik? AI yordamida post yarating...";
+            if (mode === 'market') input.placeholder = "Mahsulot nomi, narxi ($) va 1-Click Dropshipping tavsifini yozing...";
+            if (mode === 'pay') input.placeholder = "Qabul qiluvchi @username va o'tkazma summasini (USDT/USD) kiriting...";
+            if (mode === 'code') input.placeholder = "Henk Mini-App uchun HTML/JS kodingiz yoki g'oyangizni joylang...";
+        }
+
+        function addTag(tag) {
+            const input = document.getElementById('postInput');
+            input.value += (input.value ? ' ' : '') + tag;
+        }
+
+        function aiEnhancePost() {
+            const input = document.getElementById('postInput');
+            if (!input.value.trim()) {
+                input.value = "🚀 Henk Super-App bilan biznes va ijtimoiy hayotingizni yangi bosqichga olib chiqing! #HenkAI #Fintech";
+            } else {
+                input.value = "✨ [AI Optimallashtirilgan]: " + input.value + " — Henk Neural Hub orqali tasdiqlandi.";
+            }
+        }
+
+        function publishPost() {
+            const input = document.getElementById('postInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const feed = document.getElementById('feedContainer');
+            const newPost = document.createElement('div');
+            newPost.className = 'feed-post';
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <div class="post-author">
+                        <div class="avatar">SX</div>
+                        <div>
+                            <div style="font-weight: 700; font-size: 14px;">Shaxzod Xakimov <span style="color: var(--accent-blue);">✔</span></div>
+                            <div style="font-size: 11.5px; color: var(--text-muted);">Hozirgina • AI Smart Feed</div>
+                        </div>
+                    </div>
+                    <span class="brand-badge">Yangi</span>
+                </div>
+                <div class="post-body">${text.replace(/</g, "&lt;")}</div>
+                <div class="post-actions">
+                    <span onclick="this.innerHTML='❤️ Yoqdi (1)'">🤍 Yoqdi (0)</span>
+                    <span>💬 Izoh</span>
+                    <span>🚀 Ulashish</span>
+                    <span style="color: var(--accent-emerald);" onclick="openModal('Tezkor Donat', 'Foydalanuvchiga 5 USDT yuborildi!')">💎 Donat</span>
+                </div>
+            `;
+            feed.prepend(newPost);
+            input.value = '';
+        }
+
+        // Fintech Simulation
+        function simulateTransfer() {
+            currentBalance += 250;
+            document.getElementById('walletDisplay').innerText = `$${currentBalance.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
+            openModal('Henk Pay P2P', 'Hisobingizga +$250.00 Staking va P2P daromadi kelib tushdi!');
+        }
+
+        // AI Assistant Chat
+        function askHenkAI() {
+            const input = document.getElementById('aiPrompt');
+            const box = document.getElementById('aiChatBox');
+            const q = input.value.trim();
+            if (!q) return;
+
+            box.innerHTML += `<div class="ai-msg" style="background: #1e293b; align-self: flex-end;"><strong>Siz:</strong> ${q.replace(/</g, "&lt;")}</div>`;
+            input.value = '';
+
+            setTimeout(() => {
+                box.innerHTML += `<div class="ai-msg"><strong>Henk AI:</strong> "${q}" so'rovi bo'yicha 20 ta bo'lim tahlil qilindi. Barcha modullar maksimal daromad ($100B/oy) rejimida ishlashga tayyor!</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 400);
+        }
+
+        // Modal Controls
+        function openModal(title, desc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerHTML = desc;
+            document.getElementById('actionModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('actionModal').style.display = 'none';
+        }
+
+        // Initialize App
+        renderSidebar();
+        renderFeatures();
+    </script>
+</body>
+</html>

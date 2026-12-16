@@ -1192,3 +1192,23 @@
     </script>
 </body>
 </html>
+// Backend API bilan bog'lanish (Render va Localhost uchun avtomatik ishlaydi)
+const API_BASE = window.location.origin;
+
+// Sahifa yuklanganda serverdan postlar va balansni olish
+async function syncWithBackend() {
+    try {
+        const walletRes = await fetch(`${API_BASE}/api/wallet`);
+        const walletData = await walletRes.json();
+        if (walletData.status === 'success') {
+            currentBalance = walletData.wallet.balance_usd;
+            document.getElementById('walletDisplay').innerText = 
+                `$${currentBalance.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
+        }
+    } catch (err) {
+        console.log("Offline yoki lokal rejim:", err);
+    }
+}
+
+// Sahifa ochilganda sinxronizatsiya qilish
+window.addEventListener('DOMContentLoaded', syncWithBackend);

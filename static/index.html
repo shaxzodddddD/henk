@@ -3,1192 +3,1058 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Henk — Global Super-App & Hyper-Ecosystem</title>
-    <meta name="description" content="Henk: 20 ta asosiy bo'lim va 100 ta innovatsion funksiyani birlashtirgan kelajak ijtimoiy tarmog'i va Super-App ekotizimi.">
-    <meta name="google-site-verification" content="SIZNING_GOOGLE_SEARCH_CONSOLE_KODINGIZ" />
-    
-    <!-- Open Graph / SEO -->
-    <meta property="og:title" content="Henk — Global Super-App Ecosystem">
-    <meta property="og:description" content="Ijtimoiy tarmoq, Fintech, AI Neural Hub, Marketplace va Metaverse bir joyda.">
-    <meta property="og:type" content="website">
+    <title>Henk — 20 Bo'lim & 40 Funksiya</title>
+    <meta name="description" content="Henk ijtimoiy tarmoq va veb-platformasi: 20 ta bo'lim va 40 ta real ishlaydigan funksiya.">
+
+    <!-- Henk SVG Favicon (H monogramma: ko'k -> binafsha -> yashil) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='55%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0f17'/%3E%3Cpath d='M16 14v36M44 14v36M16 42c6-14 16-24 24-24 5 0 7 4 5 9-2 5-12 9-20 13' fill='none' stroke='url(%23g1)' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
     <style>
         :root {
-            --bg-primary: #090b10;
-            --bg-secondary: #11151f;
-            --bg-card: #161b28;
-            --bg-hover: #1e2536;
-            --accent-blue: #2563eb;
-            --accent-purple: #8b5cf6;
-            --accent-emerald: #10b981;
-            --accent-amber: #f59e0b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #262f45;
-            --gradient-brand: linear-gradient(135deg, #2563eb 0%, #8b5cf6 50%, #10b981 100%);
+            --bg-main: #0b0f17;
+            --bg-panel: #121826;
+            --bg-card: #182032;
+            --bg-hover: #212b42;
+            --border: #28354f;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --blue: #2563eb;
+            --purple: #8b5cf6;
+            --green: #10b981;
+            --red: #ef4444;
+            --grad: linear-gradient(135deg, #2563eb 0%, #8b5cf6 55%, #10b981 100%);
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
 
         body {
-            background-color: var(--bg-primary);
-            color: var(--text-main);
+            background: var(--bg-main);
+            color: var(--text);
             display: flex;
             min-height: 100vh;
-            overflow-x: hidden;
         }
 
-        /* Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-primary); }
-        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent-purple); }
-
-        /* Left Sidebar - 20 Sections */
+        /* Sidebar: 20 ta bo'lim */
         .sidebar {
-            width: 280px;
-            background: var(--bg-secondary);
-            border-right: 1px solid var(--border-color);
+            width: 270px;
+            background: var(--bg-panel);
+            border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             height: 100vh;
             position: sticky;
             top: 0;
-            z-index: 100;
+            flex-shrink: 0;
         }
 
-        .brand-header {
-            padding: 20px;
+        .logo-box {
             display: flex;
             align-items: center;
             gap: 12px;
-            border-bottom: 1px solid var(--border-color);
+            padding: 18px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .brand-logo {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: var(--gradient-brand);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 22px;
-            color: #fff;
-            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        .logo-svg {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
         }
 
-        .brand-title {
-            font-size: 22px;
+        .logo-name {
+            font-size: 21px;
             font-weight: 800;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.4px;
+            line-height: 1.1;
         }
 
-        .brand-badge {
-            font-size: 10px;
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--accent-emerald);
-            padding: 2px 6px;
-            border-radius: 4px;
-            border: 1px solid rgba(16, 185, 129, 0.3);
+        .logo-sub {
+            font-size: 11.5px;
+            color: var(--muted);
         }
 
-        .nav-search {
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border-color);
+        .search-box {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .nav-search input {
+        .search-box input {
             width: 100%;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            padding: 8px 12px;
+            padding: 9px 12px;
             border-radius: 8px;
-            color: var(--text-main);
+            border: 1px solid var(--border);
+            background: var(--bg-main);
+            color: var(--text);
             font-size: 13px;
             outline: none;
         }
 
-        .nav-search input:focus {
-            border-color: var(--accent-blue);
+        .search-box input:focus {
+            border-color: var(--purple);
         }
 
-        .nav-list {
+        .section-list {
             flex: 1;
             overflow-y: auto;
             padding: 10px;
         }
 
-        .nav-item {
+        .sec-btn {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            color: var(--text-muted);
-            font-size: 13.5px;
-            font-weight: 500;
-            transition: all 0.2s;
+            padding: 9px 12px;
             margin-bottom: 4px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.15s;
         }
 
-        .nav-item:hover, .nav-item.active {
+        .sec-btn:hover, .sec-btn.active {
             background: var(--bg-hover);
-            color: var(--text-main);
+            color: var(--text);
         }
 
-        .nav-item.active {
-            border-left: 3px solid var(--accent-purple);
-            background: linear-gradient(90deg, rgba(139,92,246,0.15) 0%, transparent 100%);
+        .sec-btn.active {
+            border-left: 3px solid var(--purple);
+            color: #fff;
+            font-weight: 600;
         }
 
-        .nav-item-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .nav-count {
+        .badge {
             font-size: 11px;
-            background: var(--bg-primary);
-            padding: 2px 6px;
+            background: var(--bg-main);
+            color: var(--muted);
+            padding: 2px 7px;
             border-radius: 10px;
-            color: var(--text-muted);
         }
 
-        /* Main Workspace */
-        .main-wrapper {
+        /* Main area */
+        .main {
             flex: 1;
             display: flex;
             flex-direction: column;
             min-width: 0;
         }
 
-        /* Top Bar */
         .topbar {
-            height: 68px;
-            background: rgba(17, 21, 31, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
+            height: 62px;
+            background: rgba(18, 24, 38, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 24px;
             position: sticky;
             top: 0;
-            z-index: 90;
+            z-index: 50;
         }
 
-        .top-stats {
-            display: flex;
-            gap: 20px;
-        }
-
-        .stat-pill {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 12.5px;
+        .topbar-left {
             display: flex;
             align-items: center;
-            gap: 8px;
-        }
-
-        .stat-val {
+            gap: 10px;
             font-weight: 700;
-            color: var(--accent-emerald);
+            font-size: 15px;
         }
 
-        .top-actions {
+        .topbar-right {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .btn {
-            padding: 8px 16px;
+            padding: 8px 14px;
             border-radius: 8px;
-            border: none;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text);
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            transition: 0.15s;
         }
 
-        .btn-primary {
-            background: var(--gradient-brand);
+        .btn:hover {
+            background: var(--bg-hover);
+        }
+
+        .btn-grad {
+            background: var(--grad);
+            border: none;
             color: #fff;
         }
 
-        .btn-primary:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
+        .btn-grad:hover {
+            opacity: 0.92;
         }
 
-        .btn-outline {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
         }
 
-        .btn-outline:hover {
-            background: var(--bg-hover);
-        }
-
-        /* Content Area */
-        .content-grid {
-            display: grid;
-            grid-template-columns: 1fr 340px;
-            gap: 24px;
+        .container {
             padding: 24px;
-            max-width: 1600px;
+            max-width: 1320px;
+            width: 100%;
             margin: 0 auto;
-            width: 100%;
         }
 
-        /* Section Banner */
-        .hero-card {
-            background: linear-gradient(135deg, #161b28 0%, #1e1b4b 100%);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 24px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-card h1 {
-            font-size: 24px;
-            margin-bottom: 8px;
-        }
-
-        .hero-card p {
-            color: var(--text-muted);
-            font-size: 14px;
-            max-width: 650px;
-            line-height: 1.5;
-        }
-
-        /* Interactive Composer (Post / AI / Pay) */
-        .composer-box {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 18px;
-            margin-bottom: 24px;
-        }
-
-        .composer-tabs {
+        .header-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 22px;
             display: flex;
-            gap: 10px;
-            margin-bottom: 12px;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-        }
-
-        .c-tab {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-
-        .c-tab.active {
-            background: var(--bg-hover);
-            color: var(--accent-blue);
-        }
-
-        .composer-box textarea {
-            width: 100%;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 12px;
-            color: var(--text-main);
-            resize: none;
-            height: 80px;
-            font-size: 14px;
-            margin-bottom: 12px;
-            outline: none;
-        }
-
-        .composer-footer {
-            display: flex;
-            justify-content: space-between;
             align-items: center;
-        }
-
-        .composer-tools {
-            display: flex;
-            gap: 8px;
+            justify-content: space-between;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
-        .tool-chip {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        .tool-chip:hover {
-            color: var(--text-main);
-            border-color: var(--accent-purple);
-        }
-
-        /* 100 Features Matrix Grid */
-        .features-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .feature-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
-            transition: all 0.2s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .feature-card:hover {
-            border-color: var(--accent-blue);
-            transform: translateY(-2px);
-        }
-
-        .f-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 10px;
-        }
-
-        .f-num {
-            font-size: 11px;
-            font-weight: 700;
-            color: var(--accent-purple);
-            background: rgba(139, 92, 246, 0.12);
-            padding: 3px 8px;
-            border-radius: 6px;
-        }
-
-        .f-status {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent-emerald);
-            box-shadow: 0 0 8px var(--accent-emerald);
-        }
-
-        .feature-card h3 {
-            font-size: 15px;
+        .header-card h1 {
+            font-size: 21px;
             margin-bottom: 6px;
         }
 
-        .feature-card p {
-            font-size: 12.5px;
-            color: var(--text-muted);
-            line-height: 1.4;
-            margin-bottom: 14px;
+        .header-card p {
+            color: var(--muted);
+            font-size: 13.5px;
         }
 
-        .f-action {
-            width: 100%;
-            padding: 7px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            border-radius: 6px;
-            font-size: 12px;
-            cursor: pointer;
+        /* 40 ta funksiya grid */
+        .grid-40 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 14px;
+            margin-bottom: 28px;
         }
 
-        .f-action:hover {
-            background: var(--accent-blue);
-            border-color: var(--accent-blue);
-        }
-
-        /* Live Feed Section */
-        .feed-post {
+        .func-card {
             background: var(--bg-card);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .func-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .func-num {
+            color: #a78bfa;
+            font-weight: 700;
+        }
+
+        .func-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin: 4px 0;
+        }
+
+        .func-desc {
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .func-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-tag {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.14);
+            color: #34d399;
+        }
+
+        /* Real ishlaydigan Lenta va Vazifalar */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+        }
+
+        .box {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
             border-radius: 14px;
             padding: 18px;
-            margin-bottom: 16px;
         }
 
-        .post-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .box h2 {
+            font-size: 16px;
             margin-bottom: 12px;
         }
 
-        .post-author {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        textarea, input[type="text"] {
+            width: 100%;
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: var(--text);
+            font-size: 13.5px;
+            outline: none;
         }
 
-        .avatar {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: var(--gradient-brand);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
+        textarea {
+            resize: vertical;
+            min-height: 76px;
+            margin-bottom: 10px;
         }
 
-        .post-body {
+        .post-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px;
+            margin-top: 12px;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .post-text {
             font-size: 14px;
-            line-height: 1.55;
-            margin-bottom: 14px;
+            line-height: 1.45;
+            margin-bottom: 10px;
+            white-space: pre-wrap;
         }
 
         .post-actions {
             display: flex;
-            gap: 16px;
-            border-top: 1px solid var(--border-color);
-            padding-top: 10px;
-            font-size: 13px;
-            color: var(--text-muted);
+            gap: 10px;
+            font-size: 12.5px;
         }
 
-        .post-actions span {
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .post-actions span:hover {
-            color: var(--text-main);
-        }
-
-        /* Right Panel - Fintech & AI Widgets */
-        .right-panel {
+        .todo-row {
             display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .widget-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 18px;
-        }
-
-        .widget-title {
-            font-size: 15px;
-            font-weight: 700;
-            margin-bottom: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .wallet-balance {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            border: 1px solid #334155;
-            padding: 16px;
-            border-radius: 12px;
+            gap: 8px;
             margin-bottom: 12px;
         }
 
-        .wallet-amount {
-            font-size: 26px;
-            font-weight: 800;
-            margin: 6px 0;
-            color: #fff;
-        }
-
-        .revenue-bar {
-            height: 8px;
-            background: var(--bg-primary);
-            border-radius: 4px;
-            overflow: hidden;
+        .todo-item {
             display: flex;
-            margin: 10px 0;
-        }
-
-        .ai-chat-box {
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 10px;
-            height: 180px;
-            overflow-y: auto;
-            font-size: 12.5px;
-            margin-bottom: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .ai-msg {
-            background: var(--bg-secondary);
-            padding: 8px 10px;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 9px 12px;
             border-radius: 8px;
-            line-height: 1.4;
+            margin-bottom: 8px;
+            font-size: 13.5px;
         }
 
-        .ai-input-group {
-            display: flex;
-            gap: 6px;
-        }
-
-        .ai-input-group input {
-            flex: 1;
-            background: var(--bg-primary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 8px 10px;
-            color: #fff;
-            font-size: 12.5px;
-            outline: none;
+        .todo-item.done span {
+            text-decoration: line-through;
+            color: var(--muted);
         }
 
         /* Modal */
-        .modal-overlay {
+        .modal-bg {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.7);
             display: none;
             align-items: center;
             justify-content: center;
-            z-index: 999;
+            z-index: 200;
+            padding: 16px;
         }
 
-        .modal-box {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            width: 90%;
-            max-width: 500px;
-            padding: 24px;
+        .modal-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            max-width: 480px;
+            width: 100%;
+            padding: 20px;
         }
 
-        @media (max-width: 1100px) {
-            .content-grid { grid-template-columns: 1fr; }
-            .right-panel { display: none; }
+        .modal-card h3 {
+            margin-bottom: 8px;
+            font-size: 17px;
         }
-        @media (max-width: 768px) {
+
+        .modal-card p {
+            color: var(--muted);
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
             .sidebar { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <!-- LEFT SIDEBAR: 20 ECOSYSTEM SECTIONS -->
+    <!-- CHAP PANEL: 20 TA BO'LIM -->
     <aside class="sidebar">
-        <div class="brand-header">
-            <div class="brand-logo">H</div>
+        <div class="logo-box">
+            <!-- Henk Logo SVG Icon -->
+            <svg class="logo-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Henk Logo">
+                <defs>
+                    <linearGradient id="henkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#2563eb"/>
+                        <stop offset="55%" stop-color="#8b5cf6"/>
+                        <stop offset="100%" stop-color="#10b981"/>
+                    </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="16" fill="#182032" stroke="#28354f"/>
+                <path d="M17 15v34M43 15v34M17 42c6-13 15-23 23-23 4.5 0 6.5 3.5 4.8 8.2-1.8 4.8-11 8.8-18.8 12.8"
+                      fill="none" stroke="url(#henkGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
             <div>
-                <div class="brand-title">Henk <span class="brand-badge">SUPER-APP</span></div>
-                <div style="font-size: 11px; color: var(--text-muted);">20 Bo'lim • 100 Funksiya</div>
+                <div class="logo-name">Henk</div>
+                <div class="logo-sub">20 bo'lim • 40 funksiya</div>
             </div>
         </div>
 
-        <div class="nav-search">
-            <input type="text" id="sectionSearch" placeholder="Bo'lim yoki funksiyani qidirish..." onkeyup="filterEcosystem()">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Bo'lim yoki funksiyani qidirish..." oninput="renderAll()">
         </div>
 
-        <div class="nav-list" id="navList">
-            <!-- JavaScript orqali 20 ta bo'lim avtomatik yuklanadi -->
-        </div>
+        <nav class="section-list" id="sectionList"></nav>
     </aside>
 
-    <!-- MAIN WORKSPACE -->
-    <div class="main-wrapper">
-        <!-- TOPBAR -->
+    <!-- ASOSIY QISM -->
+    <div class="main">
         <header class="topbar">
-            <div class="top-stats">
-                <div class="stat-pill">
-                    <span>Oylik Maqsad:</span>
-                    <span class="stat-val">$100,000,000,000</span>
-                </div>
-                <div class="stat-pill">
-                    <span>Faol Modullar:</span>
-                    <span class="stat-val" style="color: var(--accent-purple);">20 / 20</span>
-                </div>
-                <div class="stat-pill">
-                    <span>Funksiyalar:</span>
-                    <span class="stat-val" style="color: var(--accent-blue);">100 / 100</span>
-                </div>
+            <div class="topbar-left">
+                <svg width="24" height="24" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="topGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#2563eb"/>
+                            <stop offset="55%" stop-color="#8b5cf6"/>
+                            <stop offset="100%" stop-color="#10b981"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M17 15v34M43 15v34M17 42c6-13 15-23 23-23 4.5 0 6.5 3.5 4.8 8.2-1.8 4.8-11 8.8-18.8 12.8"
+                          fill="none" stroke="url(#topGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Henk Platformasi</span>
             </div>
-
-            <div class="top-actions">
-                <button class="btn btn-outline" onclick="openModal('Henk Pay Tezkor O\'tkazma', 'P2P kripto va fiat o\'tkazmalar 0% komissiya bilan ishga tushirildi.')">💳 Henk Pay</button>
-                <button class="btn btn-primary" onclick="openModal('Henk Gold VIP', 'Barcha 100 ta neyrotarmoq va bulutli funksiyalarga cheksiz kirish faollashtirildi.')">⚡ Henk VIP</button>
+            <div class="topbar-right">
+                <span class="badge" id="activeCountBadge">40 / 40 funksiya</span>
+                <button class="btn" onclick="showAllSections()">Barcha bo'limlar</button>
+                <button class="btn btn-danger" onclick="resetLocalData()">Tozalash</button>
             </div>
         </header>
 
-        <!-- CONTENT GRID -->
-        <div class="content-grid">
-            <main>
-                <!-- HERO BANNER -->
-                <div class="hero-card" id="sectionBanner">
-                    <h1 id="activeSectionTitle">Barcha Ekotizim Bo'limlari (20 ta Bo'lim / 100 ta Funksiya)</h1>
-                    <p id="activeSectionDesc">Henk — ijtimoiy tarmoq, Fintech, Sun'iy Intellekt, E-Commerce, Cloud Gaming va B2B yechimlarni birlashtiruvchi yagona raqamli ekotizim.</p>
+        <main class="container">
+            <div class="header-card">
+                <div>
+                    <h1 id="currentTitle">Barcha 20 ta bo'lim (40 ta funksiya)</h1>
+                    <p id="currentDesc">Har bir funksiyani bosib ishlatishingiz, post yozishingiz va vazifalarni saqlashingiz mumkin.</p>
                 </div>
+                <div>
+                    <button class="btn btn-grad" onclick="openQuickTool('matn')">+ Matn / Post yozish</button>
+                </div>
+            </div>
 
-                <!-- INTERACTIVE SUPER-COMPOSER -->
-                <div class="composer-box">
-                    <div class="composer-tabs">
-                        <button class="c-tab active" onclick="setComposerMode('post', this)">📝 AI Smart Post</button>
-                        <button class="c-tab" onclick="setComposerMode('market', this)">🛍️ 1-Click Mahsulot</button>
-                        <button class="c-tab" onclick="setComposerMode('pay', this)">💸 P2P To'lov / Donat</button>
-                        <button class="c-tab" onclick="setComposerMode('code', this)">💻 Mini-App / Kod</button>
-                    </div>
-                    <textarea id="postInput" placeholder="Henk tarmog'ida nima yangilik? AI yordamida post, mahsulot yoki smart-kontrakt yarating..."></textarea>
-                    <div class="composer-footer">
-                        <div class="composer-tools">
-                            <span class="tool-chip" onclick="aiEnhancePost()">✨ AI Yaxshilash</span>
-                            <span class="tool-chip" onclick="addTag('#HenkEcosystem')">🌐 #HenkEcosystem</span>
-                            <span class="tool-chip" onclick="addTag('💰 Escrow Himoyalangan')">🛡️ Escrow</span>
-                            <span class="tool-chip" onclick="addTag('🎥 8K Live')">🎥 8K Stream</span>
-                        </div>
-                        <button class="btn btn-primary" onclick="publishPost()">Nashr qilish</button>
-                    </div>
-                </div>
+            <!-- 40 TA FUNKSIYA -->
+            <div class="grid-40" id="featuresGrid"></div>
 
-                <!-- 100 FEATURES GRID -->
-                <div class="features-header">
-                    <h2 style="font-size: 18px;" id="gridCounterTitle">Ekotizim Funksiyalari (100 ta)</h2>
-                    <button class="btn btn-outline" onclick="selectSection('ALL')">Barchasini ko'rsatish</button>
-                </div>
-                <div class="features-grid" id="featuresGrid">
-                    <!-- 100 ta funksiya JS orqali render qilinadi -->
-                </div>
+            <!-- REAL ISHLAYDIGON LENTA VA VAZIFALAR -->
+            <div class="two-col">
+                <section class="box">
+                    <h2>Lenta (Postlar)</h2>
+                    <input type="text" id="authorInput" placeholder="Ismingiz (masalan: Shaxzod)" style="margin-bottom:8px;">
+                    <textarea id="postTextarea" placeholder="Yangi post yozing..."></textarea>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn btn-grad" onclick="addPost()">Post joylash</button>
+                        <button class="btn" onclick="copyAllPosts()">Postlarni nusxalash</button>
+                    </div>
+                    <div id="postsList"></div>
+                </section>
 
-                <!-- LIVE SOCIAL FEED -->
-                <h2 style="font-size: 18px; margin-bottom: 14px;">Henk Live Lenta</h2>
-                <div id="feedContainer">
-                    <div class="feed-post">
-                        <div class="post-header">
-                            <div class="post-author">
-                                <div class="avatar">SX</div>
-                                <div>
-                                    <div style="font-weight: 700; font-size: 14px;">Shaxzod Xakimov <span style="color: var(--accent-blue);">✔</span></div>
-                                    <div style="font-size: 11.5px; color: var(--text-muted);">Asoschi • Hozirgina • Henk Neural Hub</div>
-                                </div>
-                            </div>
-                            <span class="brand-badge">Rasmiy</span>
-                        </div>
-                        <div class="post-body">
-                            Henk Super-App ekotizimining 20 ta bo'limi va 100 ta innovatsion funksiyasi ishga tushirildi! Fintech, AI, Marketplace va ijtimoiy tarmoq endi bitta platformada.
-                        </div>
-                        <div class="post-actions">
-                            <span onclick="this.innerHTML='❤️ Yoqdi (1.2M)'">🤍 Yoqdi (1.2M)</span>
-                            <span>💬 Izohlar (48.5K)</span>
-                            <span>🚀 Ulashish</span>
-                            <span style="color: var(--accent-emerald);" onclick="openModal('Tezkor Donat', 'Muallif hamyoniga 10 USDT yuborildi!')">💎 Donat yuborish</span>
-                        </div>
+                <section class="box">
+                    <h2>Vazifalar ro'yxati (To-Do)</h2>
+                    <div class="todo-row">
+                        <input type="text" id="todoInput" placeholder="Yangi vazifa..." onkeydown="if(event.key==='Enter') addTodo()">
+                        <button class="btn btn-grad" onclick="addTodo()">Qo'shish</button>
                     </div>
-                </div>
-            </main>
-
-            <!-- RIGHT PANEL: FINTECH & AI ASSISTANT -->
-            <aside class="right-panel">
-                <!-- HENK PAY WALLET -->
-                <div class="widget-card">
-                    <div class="widget-title">
-                        <span>💳 Henk Pay & Fintech</span>
-                        <span style="font-size: 11px; color: var(--accent-emerald);">● Faol</span>
-                    </div>
-                    <div class="wallet-balance">
-                        <div style="font-size: 12px; color: var(--text-muted);">Umumiy Balans (Fiat + Crypto)</div>
-                        <div class="wallet-amount" id="walletDisplay">$24,850.00</div>
-                        <div style="font-size: 11.5px; color: var(--accent-emerald);">+14.8% bu oyda (Staking Pool)</div>
-                    </div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                        <button class="btn btn-primary" style="justify-content: center;" onclick="simulateTransfer()">O'tkazma</button>
-                        <button class="btn btn-outline" style="justify-content: center;" onclick="openModal('Virtual Karta', 'Henk Visa/Mastercard virtual kartangiz yaratildi.')">Karta ochish</button>
-                    </div>
-                </div>
-
-                <!-- $100B/MONTH REVENUE MODEL -->
-                <div class="widget-card">
-                    <div class="widget-title">
-                        <span>📊 Monetizatsiya ($100B/oy)</span>
-                    </div>
-                    <div class="revenue-bar">
-                        <div style="width: 35%; background: #2563eb;" title="Fintech 35%"></div>
-                        <div style="width: 25%; background: #8b5cf6;" title="AdTech 25%"></div>
-                        <div style="width: 20%; background: #10b981;" title="E-Commerce 20%"></div>
-                        <div style="width: 10%; background: #f59e0b;" title="VIP 10%"></div>
-                        <div style="width: 10%; background: #ec4899;" title="Cloud API 10%"></div>
-                    </div>
-                    <div style="font-size: 12px; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; margin-top: 10px;">
-                        <div style="display:flex; justify-content:space-between;"><span>🔵 Fintech & Payments</span><strong>35% ($35B)</strong></div>
-                        <div style="display:flex; justify-content:space-between;"><span>🟣 AdTech B2B Engine</span><strong>25% ($25B)</strong></div>
-                        <div style="display:flex; justify-content:space-between;"><span>🟢 E-Commerce & Market</span><strong>20% ($20B)</strong></div>
-                        <div style="display:flex; justify-content:space-between;"><span>🟡 Subscriptions VIP</span><strong>10% ($10B)</strong></div>
-                        <div style="display:flex; justify-content:space-between;"><span>🌸 Cloud Compute & API</span><strong>10% ($10B)</strong></div>
-                    </div>
-                </div>
-
-                <!-- HENK AI NEURAL HUB -->
-                <div class="widget-card">
-                    <div class="widget-title">
-                        <span>🧠 Henk AI Assistant</span>
-                    </div>
-                    <div class="ai-chat-box" id="aiChatBox">
-                        <div class="ai-msg">Salom! Men Henk Neural Hub AI yordamchisiman. 20 ta bo'lim va 100 ta funksiyani boshqarishda yordam beraman.</div>
-                    </div>
-                    <div class="ai-input-group">
-                        <input type="text" id="aiPrompt" placeholder="AI ga buyruq bering..." onkeypress="if(event.key==='Enter') askHenkAI()">
-                        <button class="btn btn-primary" onclick="askHenkAI()">➤</button>
-                    </div>
-                </div>
-            </aside>
-        </div>
+                    <div id="todoList"></div>
+                </section>
+            </div>
+        </main>
     </div>
 
-    <!-- UNIVERSAL ACTION MODAL -->
-    <div class="modal-overlay" id="actionModal" onclick="if(event.target===this) closeModal()">
-        <div class="modal-box">
-            <h3 id="modalTitle" style="margin-bottom: 10px; font-size: 18px;">Modul Ishga Tushirildi</h3>
-            <p id="modalDesc" style="color: var(--text-muted); font-size: 14px; line-height: 1.5; margin-bottom: 20px;"></p>
-            <div style="display: flex; justify-content: flex-end; gap: 10px;">
-                <button class="btn btn-primary" onclick="closeModal()">Tushunarli</button>
+    <!-- MODAL OYNA -->
+    <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+        <div class="modal-card">
+            <h3 id="modalTitle">Funksiya</h3>
+            <p id="modalDesc"></p>
+            <div id="modalBody"></div>
+            <div style="margin-top:14px; display:flex; justify-content:flex-end; gap:8px;">
+                <button class="btn" onclick="closeModal()">Yopish</button>
             </div>
         </div>
     </div>
 
     <script>
-        // 20 TA BO'LIM VA 100 TA FUNKSIYA MA'LUMOTLAR BAZASI
-        const henkEcosystem = [
-            {
-                id: 1, icon: "🌐", name: "Henk Social & Feed",
-                desc: "Kayfiyatga moslashuvchi aqlli lenta, interaktiv storislar va jonli trendlar xaritasi.",
-                features: [
-                    { num: 1, title: "AI Smart Feed", info: "Foydalanuvchi kayfiyatiga moslashuvchi algoritmik lenta." },
-                    { num: 2, title: "Interactive Stories 2.0", info: "Mini-o'yinlar va jonli so'rovnomalarga ega storislar." },
-                    { num: 3, title: "Henk Pulse", info: "Yaqin atrofdagi trendlar va tadbirlarning jonli xaritasi." },
-                    { num: 4, title: "Multi-Format Posts", info: "Matn, 3D-modellar, ovozli xabar va kod bloklarini qo'llab-quvvatlash." },
-                    { num: 5, title: "Smart Filtering", info: "Spam va toksik kontentni AI orqali chuqur filtrlash." }
-                ]
-            },
-            {
-                id: 2, icon: "💬", name: "Messenger & Spatial Calls",
-                desc: "End-to-end shifrlangan xabarlar, 3D ovozli qo'ng'iroqlar va 100+ tilda sinxron tarjimon.",
-                features: [
-                    { num: 6, title: "Encrypted Core", info: "P2P end-to-end shifrlangan xabarlar va qo'ng'iroqlar." },
-                    { num: 7, title: "Spatial Audio Video Calls", info: "Videoqo'ng'iroqlarda 3D ovoz va AR-effektlar." },
-                    { num: 8, title: "Real-Time AI Translator", info: "Ovoz va matnni 100+ tilga bir zumda sinxron tarjima qilish." },
-                    { num: 9, title: "Voice Channels", info: "Hamjamiyatlar uchun doimiy ovozli xonalar." },
-                    { num: 10, title: "Automated Message Queues", info: "Rejalashtirilgan va triggerli avtomatik xabarlar." }
-                ]
-            },
-            {
-                id: 3, icon: "🪪", name: "Identity & Biometrics",
-                desc: "3D avatarlar, markazlashmagan shaxsni tasdiqlash va raqamli ko'nikmalar portfoliosi.",
-                features: [
-                    { num: 11, title: "Dynamic Avatar System", info: "Foto va video asosida generatsiya qilinadigan 3D-avatarlar." },
-                    { num: 12, title: "Soulbound Verification", info: "Shaxsni markazlashmagan holda tasdiqlash tizimi." },
-                    { num: 13, title: "Skill Matrix", info: "Ko'nikma va yutuqlarning raqamli portfoliosi." },
-                    { num: 14, title: "Reputation Score", info: "Ekotizim ichidagi ishonch reytingi." },
-                    { num: 15, title: "Privacy Shield", info: "Profilning har bir qismini ko'rinishini moslashuvchan boshqarish." }
-                ]
-            },
-            {
-                id: 4, icon: "🎬", name: "Media & Video Platform",
-                desc: "Vertikal qisqa videolar, 8K jonli efirlar, interaktiv kino va AI video montaj studiyasi.",
-                features: [
-                    { num: 16, title: "Shorts / Reels Engine", info: "Tezkor qayta ishlashga ega qisqa vertikal videolar." },
-                    { num: 17, title: "4K/8K Live Streaming", info: "Ultra-past kechikishli striming platformasi." },
-                    { num: 18, title: "Interactive Cinema", info: "Syujetni tomoshabinlar tanlaydigan interaktiv shoular." },
-                    { num: 19, title: "Music & Audio Space", info: "Musiqa strimingi va podkast studiyasi." },
-                    { num: 20, title: "AI Video Co-Creator", info: "Videokliplarni avtomatik montaj va generatsiya qilish." }
-                ]
-            },
-            {
-                id: 5, icon: "🧠", name: "AI Neural Hub",
-                desc: "Shaxsiy AI assistent, kod generatori, ovoz klonlash va AI agentlar birjasi.",
-                features: [
-                    { num: 21, title: "Henk Assistant", info: "Har bir suhbatda shaxsiy AI yordamchi." },
-                    { num: 22, title: "AI Code & Creator Lab", info: "Kod, UI-komponentlar va matnlar generatori." },
-                    { num: 23, title: "Neural Voice Cloning", info: "Kontentni shaxsiy ovoz kloni orqali ovozlashtirish." },
-                    { num: 24, title: "Prompt Market", info: "Samarali promptlar va AI-agentlar birjasi." },
-                    { num: 25, title: "Auto-Summary", info: "Uzun postlar, videolar va chatlarning qisqa mazmuni." }
-                ]
-            },
-            {
-                id: 6, icon: "💳", name: "Henk Pay & Fintech",
-                desc: "Multivalyuta hamyon, komissiyasiz P2P o'tkazmalar, mikrokreditlar va staking.",
-                features: [
-                    { num: 26, title: "Global Wallet", info: "Fiat va kriptovalyutalarni birlashtiruvchi hamyon." },
-                    { num: 27, title: "Instant P2P Transfers", info: "Chat ichida komissiyasiz tezkor pul o'tkazmalari." },
-                    { num: 28, title: "Virtual & Physical Cards", info: "Raqamli va plastik kartalar chiqarish." },
-                    { num: 29, title: "Henk Micro-Loans", info: "AI skoring va tezkor mikrokreditlar ajratish." },
-                    { num: 30, title: "Staking & Yield Pool", info: "Investitsiya va passiv daromad vositalari." }
-                ]
-            },
-            {
-                id: 7, icon: "🛍️", name: "Market & Commerce",
-                desc: "Postlardan to'g'ridan-to'g'ri xarid, 1-Click Dropshipping, AR kiyib ko'rish va Escrow.",
-                features: [
-                    { num: 31, title: "Social Marketplace", info: "Postlar va jonli efirlardan to'g'ridan-to'g'ri xarid." },
-                    { num: 32, title: "1-Click Dropshipping Engine", info: "Yetkazib beruvchilar bilan integratsiya va avto-buyurtma." },
-                    { num: 33, title: "AR Fitting Room", info: "Kiyim va buyumlarni AR orqali kiyib ko'rish." },
-                    { num: 34, title: "Live Auction Platform", info: "Jonli efirdagi onlayn auksionlar." },
-                    { num: 35, title: "Escrow Guarantee Service", info: "Foydalanuvchilar o'rtasidagi xavfsiz savdo kafolati." }
-                ]
-            },
-            {
-                id: 8, icon: "🎮", name: "Gaming & Metaverse",
-                desc: "Yuklab olmasdan o'ynaladigan bulutli o'yinlar, Metaverse xonalar va kibersport turnirlari.",
-                features: [
-                    { num: 36, title: "Cloud Gaming Portal", info: "Og'ir o'yinlarni yuklab olmasdan ilovada ishga tushirish." },
-                    { num: 37, title: "Play-to-Earn Mechanics", info: "O'yinlardagi faollik uchun mukofot tizimi." },
-                    { num: 38, title: "Metaverse World Builders", info: "Virtual xonalar va olamlar konstruktori." },
-                    { num: 39, title: "Esports Tournaments", info: "Mukofot jamg'armasiga ega avtomatik turnirlar." },
-                    { num: 40, title: "NFT / Asset Trading", info: "O'yin ichidagi buyumlar savdosi." }
-                ]
-            },
-            {
-                id: 9, icon: "📢", name: "Ads & Enterprise Engine",
-                desc: "B2B giper-targeting, AI reklama generatori, CPA tarmoq va bloggerlar birjasi.",
-                features: [
-                    { num: 41, title: "Hyper-Targeted B2B Engine", info: "Xulq-atvor va qiziqishlar bo'yicha aniq targeting." },
-                    { num: 42, title: "AI Ad Generator", info: "Reklama kreativlari va matnlarini avtomatik yaratish." },
-                    { num: 43, title: "CPA / Affiliate Network", info: "Arbitraj va hamkorlik dasturlari tarmog'i." },
-                    { num: 44, title: "Predictive ROI Analytics", info: "Reklama samaradorligini oldindan bashorat qilish." },
-                    { num: 45, title: "Influencer Sponsorship Market", info: "Bloggerlardan to'g'ridan-to'g'ri reklama sotib olish birjasi." }
-                ]
-            },
-            {
-                id: 10, icon: "💼", name: "Work & Freelance",
-                desc: "AI saralashga ega frilans birjasi, B2B ishchi maydonlar va 1-klik shartnomalar.",
-                features: [
-                    { num: 46, title: "Gig & Task Board", info: "AI ijrochi tanlashga ega frilans birjasi." },
-                    { num: 47, title: "B2B Project Workspaces", info: "Jamoaviy ishchi maydonlar va vazifalar doskasi." },
-                    { num: 48, title: "Verified Freelancer Badges", info: "Mutaxassis malakasini avtomatik tekshirish." },
-                    { num: 49, title: "Contract & Invoice System", info: "1 klikda shartnoma va invoyslar yaratish." },
-                    { num: 50, title: "Global Talent Search", info: "Butun dunyo bo'ylab mutaxassislarni aqlli qidirish." }
-                ]
-            },
-            {
-                id: 11, icon: "🎓", name: "Education & Academy",
-                desc: "Qisqa interaktiv kurslar, shaxsiy AI repetitor va raqamli sertifikatlar reyestri.",
-                features: [
-                    { num: 51, title: "Interactive Micro-Courses", info: "Qisqa video va testlar formatidagi kurslar." },
-                    { num: 52, title: "AI Tutor", info: "Barcha fanlar bo'yicha shaxsiy AI repetitor." },
-                    { num: 53, title: "Certificate Registry", info: "Himoyalangan raqamli sertifikatlar berish." },
-                    { num: 54, title: "Live Classrooms", info: "Interaktiv doskali vebinar xonalari." },
-                    { num: 55, title: "Peer-to-Peer Mentorship", info: "Mentorlik va maslahatlar platformasi." }
-                ]
-            },
-            {
-                id: 12, icon: "🏛️", name: "Communities & DAO",
-                desc: "Yopiq VIP klublar, DAO ovoz berish tizimi, AI moderatsiya va kraudfanding.",
-                features: [
-                    { num: 56, title: "Token-Gated Clubs", info: "Obuna yoki token orqali kiriladigan yopiq klublar." },
-                    { num: 57, title: "DAO Governance", info: "Yangi funksiyalar rivoji uchun ovoz berish tizimi." },
-                    { num: 58, title: "Sub-Community Portals", info: "Tematik guruhlarning ierarxik tuzilmasi." },
-                    { num: 59, title: "Auto-Moderation Bots", info: "Post va izohlarni AI orqali moderatsiya qilish." },
-                    { num: 60, title: "Community Crowdfunding", info: "Loyihalar uchun jamoaviy mablag' yig'ish." }
-                ]
-            },
-            {
-                id: 13, icon: "⌚", name: "Smart Hardware & IoT",
-                desc: "Aqlli soatlar, Smart Home boshqaruvi, IoT qurilmalar API va avtomobil rejimi.",
-                features: [
-                    { num: 61, title: "Wearable Sync", info: "Fitnes-braslet va smart-soatlar bilan sinxronizatsiya." },
-                    { num: 62, title: "Smart Home Control", info: "Aqlli uyni to'g'ridan-to'g'ri messenjerdan boshqarish." },
-                    { num: 63, title: "Edge Microcontroller API", info: "IoT qurilmalarni ulash uchun maxsus API." },
-                    { num: 64, title: "Health & Fitness Tracker", info: "Faollik va salomatlik monitoringi." },
-                    { num: 65, title: "Car Play / Android Auto", info: "Avtomobillar uchun moslashtirilgan interfeys." }
-                ]
-            },
-            {
-                id: 14, icon: "🛡️", name: "Cyber-Security & Vault",
-                desc: "Biometrik kirish, anti-fishing qalqoni, shifrlangan fayl ombori va tezkor bloklash.",
-                features: [
-                    { num: 66, title: "Biometric Auth", info: "FaceID, barmoq izi yoki ovoz orqali kirish." },
-                    { num: 67, title: "Anti-Phishing Shield", info: "Barcha tashqi havolalarni real vaqtda tekshirish." },
-                    { num: 68, title: "Encrypted File Vault", info: "Shifrlangan bulutli fayl ombori." },
-                    { num: 69, title: "Emergency Lock", info: "Akkauntni bitta buyruq bilan favqulodda bloklash." },
-                    { num: 70, title: "Decentralized Storage", info: "Zaxira nusxalarni taqsimlangan holda saqlash." }
-                ]
-            },
-            {
-                id: 15, icon: "☁️", name: "Cloud Compute & API",
-                desc: "Mini-App freymvork, Open API, AI hisoblash quvvatlari va serverless xosting.",
-                features: [
-                    { num: 71, title: "Mini-App Framework", info: "Tashqi veb-ilovalarni ichkarida yaratish platformasi." },
-                    { num: 72, title: "Open API & Webhooks", info: "Tashqi infratuzilmani integratsiya qilish API." },
-                    { num: 73, title: "Compute Power Sharing", info: "AI vazifalar uchun hisoblash quvvatlarini ulashish." },
-                    { num: 74, title: "Developer Marketplace", info: "Plaginlar va skriptlar do'koni." },
-                    { num: 75, title: "Serverless Hosting", info: "Henk infratuzilmasida mini-ilovalar xostingi." }
-                ]
-            },
-            {
-                id: 16, icon: "🏙️", name: "Real Estate & Local",
-                desc: "Geo-xizmatlar bozori, ko'chmas mulk ijarasi, chiptalar, taksi va 3D oflayn xarita.",
-                features: [
-                    { num: 76, title: "Geo-Location Marketplace", info: "Yaqin atrofdagi xizmat va mutaxassislarni topish." },
-                    { num: 77, title: "Real Estate Rentals", info: "Ko'chmas mulkni bron qilish va ijaraga olish." },
-                    { num: 78, title: "Local Events & Ticketing", info: "Tadbirlarga chiptalar sotish tizimi." },
-                    { num: 79, title: "Ride-Sharing & Delivery", info: "Ekotizim ichida taksi chaqirish va yetkazib berish." },
-                    { num: 80, title: "Interactive Offline Map", info: "Chegirmalar va obyektlarga ega 3D shahar xaritasi." }
-                ]
-            },
-            {
-                id: 17, icon: "💞", name: "Dating & Social Match",
-                desc: "Psixotip bo'yicha AI moslik, audio-uchrashuvlar va faqat tasdiqlangan profillar.",
-                features: [
-                    { num: 81, title: "Neural Compatibility Match", info: "Qadriyatlar va psixotip bo'yicha juftlik tanlash." },
-                    { num: 82, title: "Speed Dating Audio Rooms", info: "Tezkor audio-tanishuv xonalari." },
-                    { num: 83, title: "Verified Profiles Only", info: "Feyklarsiz, to'liq tasdiqlangan profillar hududi." },
-                    { num: 84, title: "Joint Events Planner", info: "Tadbirlarga birgalikda borishni rejalashtirish." },
-                    { num: 85, title: "Icebreaker AI", info: "Suhbatni boshlash uchun qiziqarli mavzular generatori." }
-                ]
-            },
-            {
-                id: 18, icon: "🚀", name: "Venture & Launchpad",
-                desc: "Startaplar launchpadi, sindikat investitsiyalar, patent himoyasi va Cap-Table.",
-                features: [
-                    { num: 86, title: "Startup Launchpad", info: "Yangi texnologik startaplarni ishga tushirish maydoni." },
-                    { num: 87, title: "Syndicated Angel Investments", info: "Jamoaviy sindikat investitsiyalar kiritish." },
-                    { num: 88, title: "IP & Patent Vault", info: "Intellektual mulkni ro'yxatdan o'tkazish va himoyalash." },
-                    { num: 89, title: "Pitch Rooms", info: "Investorlar oldida yopiq startap taqdimotlari." },
-                    { num: 90, title: "Cap-Table Management", info: "Ulushlar va investorlarni avtomatik hisobga olish." }
-                ]
-            },
-            {
-                id: 19, icon: "📈", name: "Analytics & BI",
-                desc: "Biznes dashboard, raqobatchilar razvedkasi, issiqlik xaritalari va CRM integratsiya.",
-                features: [
-                    { num: 91, title: "Enterprise Dashboard", info: "Maqsadli auditoriyaning chuqur tahlili." },
-                    { num: 92, title: "Competitor Intelligence", info: "Bozordagi raqobatchilar trendlarini kuzatish." },
-                    { num: 93, title: "Heatmaps & Behavior Tracker", info: "Kliklar va e'tibor xaritasi." },
-                    { num: 94, title: "Automated CRM Integration", info: "Chatlardan lidlarni to'g'ridan-to'g'ri boshqarish." },
-                    { num: 95, title: "Custom Data Exports", info: "Hisobotlarni Excel, PDF va JSON formatida yuklash." }
-                ]
-            },
-            {
-                id: 20, icon: "👑", name: "Subscription & VIP",
-                desc: "Henk Gold statusi, reklamasiz rejim, 24/7 shaxsiy qo'llab-quvvatlash va cheksiz bulut.",
-                features: [
-                    { num: 96, title: "Henk Gold / VIP Status", info: "Kengaytirilgan funksional va eksklyuziv nishon." },
-                    { num: 97, title: "Zero-Ads Mode", info: "Reklamalarni to'liq o'chirish rejimi." },
-                    { num: 98, title: "Priority Support", info: "24/7 shaxsiy tezkor qo'llab-quvvatlash." },
-                    { num: 99, title: "Unlimited Cloud Space", info: "Media-kontent uchun cheksiz bulutli xotira." },
-                    { num: 100, title: "Exclusive Alpha Features", info: "Yangi neyrotarmoq modullariga erta kirish." }
-                ]
-            }
+        // 20 ta bo'lim, har birida 2 tadan = 40 ta funksiya
+        const SECTIONS = [
+            { id: 1, name: "Lenta", desc: "Post yaratish, qidirish va layk bosish." },
+            { id: 2, name: "Profil", desc: "Foydalanuvchi ma'lumotlari va bio." },
+            { id: 3, name: "Xabarlar", desc: "Tezkor qoralamalar va eslatmalar." },
+            { id: 4, name: "Guruhlar", desc: "Jamoaviy mavzular va ro'yxatlar." },
+            { id: 5, name: "Video", desc: "Video havola va g'oyalar saqlash." },
+            { id: 6, name: "Audio", desc: "Audio eslatma va matn yozish." },
+            { id: 7, name: "Do'kon", desc: "Mahsulot kartochkasi va narx hisobi." },
+            { id: 8, name: "Buyurtmalar", desc: "Buyurtma holatini kuzatish." },
+            { id: 9, name: "Hamyon", desc: "Oddiy kirim-chiqim kalkulyatori." },
+            { id: 10, name: "Statistika", desc: "Post va vazifalar soni hisobi." },
+            { id: 11, name: "Qidiruv", desc: "Tezkor kalit so'z bo'yicha filtrlash." },
+            { id: 12, name: "Bildirishnoma", desc: "Tizim xabarlari va ogohlantirishlar." },
+            { id: 13, name: "Xavfsizlik", desc: "Ma'lumotlarni eksport va zaxiralash." },
+            { id: 14, name: "API ulanish", desc: "FastAPI / Render /api/health tekshiruvi." },
+            { id: 15, name: "SEO sozlamasi", desc: "Meta ma'lumot va sahifa sarlavhasi." },
+            { id: 16, name: "Dizayn", desc: "Interfeys ko'rinishini tekshirish." },
+            { id: 17, name: "Vazifalar", desc: "Kundalik ishlar va bajarilganlar." },
+            { id: 18, name: "Eslatmalar", desc: "Qisqa qaydlarni tezkor saqlash." },
+            { id: 19, name: "Havolalar", desc: "Foydali linklarni saqlash va ochish." },
+            { id: 20, name: "Sozlamalar", desc: "Lokal xotira va tilni boshqarish." }
         ];
 
-        let currentSectionId = 'ALL';
-        let currentBalance = 24850.00;
+        // 40 ta real ishlaydigan funksiya (id: 1..40, secId: 1..20)
+        const FEATURES = [
+            { id: 1, secId: 1, title: "Tezkor post yozish", desc: "Lenta formasiga fokslanib post yozish.", action: "focusPost" },
+            { id: 2, secId: 1, title: "Eng so'nggi postlar", desc: "Saqlangan postlarni ko'rish va nusxalash.", action: "copyAllPosts" },
+            { id: 3, secId: 2, title: "Profil ismini saqlash", desc: "Muallif ismini doimiy saqlab qo'yish.", tool: "profile" },
+            { id: 4, secId: 2, title: "Bio matni", desc: "Qisqa tavsif yozish va saqlash.", tool: "note" },
+            { id: 5, secId: 3, title: "Tezkor xabar qoralamasi", desc: "Xabar matnini tayyorlab nusxalash.", tool: "note" },
+            { id: 6, secId: 3, title: "Xabar hisoblagichi", desc: "Matn uzunligi va so'zlar sonini sanash.", tool: "counter" },
+            { id: 7, secId: 4, title: "Guruh vazifasi", desc: "Jamoa uchun vazifa qo'shish.", tool: "todo" },
+            { id: 8, secId: 4, title: "Guruh ro'yxatini ko'rish", desc: "Barcha vazifalarni ko'rib chiqish.", action: "scrollTodos" },
+            { id: 9, secId: 5, title: "Video havola tekshiruvi", desc: "URL manzilni tekshirish va saqlash.", tool: "link" },
+            { id: 10, secId: 5, title: "Video g'oya qo'shish", desc: "Video post sifatida lentaga joylash.", tool: "quickPost" },
+            { id: 11, secId: 6, title: "Matndan audio skript", desc: "Ovozli o'qish uchun matn tayyorlash.", tool: "note" },
+            { id: 12, secId: 6, title: "Belgilar soni", desc: "Matndagi belgilar va satrlar soni.", tool: "counter" },
+            { id: 13, secId: 7, title: "Narx va foiz hisobi", desc: "Chegirma yoki ustama hisoblash.", tool: "calc" },
+            { id: 14, secId: 7, title: "Mahsulot posti", desc: "Mahsulot haqida lentaga e'lon berish.", tool: "quickPost" },
+            { id: 15, secId: 8, title: "Buyurtma vazifasi", desc: "Yangi buyurtmani vazifaga qo'shish.", tool: "todo" },
+            { id: 16, secId: 8, title: "Buyurtma qaydini olish", desc: "Mijoz yoki yetkazish qaydini saqlash.", tool: "note" },
+            { id: 17, secId: 9, title: "Balans kalkulyatori", desc: "Kirim va chiqimni hisoblash.", tool: "calc" },
+            { id: 18, secId: 9, title: "Tranzaksiya qaydi", desc: "To'lov tafsilotini yozib qo'yish.", tool: "note" },
+            { id: 19, secId: 10, title: "Jonli statistika", desc: "Post va vazifalar sonini ko'rsatish.", tool: "stats" },
+            { id: 20, secId: 10, title: "JSON hisobot olish", desc: "Ma'lumotlarni JSON ko'rinishida ko'rish.", tool: "exportJson" },
+            { id: 21, secId: 11, title: "Matn ichidan qidirish", desc: "Kalit so'z bo'yicha filtr qo'llash.", action: "focusSearch" },
+            { id: 22, secId: 11, title: "Qidiruvni tozalash", desc: "Filtrni bekor qilib barchasini ko'rish.", action: "showAllSections" },
+            { id: 23, secId: 12, title: "Eslatma qo'shish", desc: "Muhim eslatmani saqlash.", tool: "note" },
+            { id: 24, secId: 12, title: "Bajarilgan vazifalar", desc: "Tugallangan ishlarni ko'rish.", action: "scrollTodos" },
+            { id: 25, secId: 13, title: "Ma'lumotlarni eksport", desc: "JSON fayl ko'rinishida yuklab olish.", action: "downloadJson" },
+            { id: 26, secId: 13, title: "Ma'lumotlarni import", desc: "JSON matndan ma'lumot tiklash.", tool: "importJson" },
+            { id: 27, secId: 14, title: "Backend /health tekshiruvi", desc: "Server ishlayotganini tekshirish.", action: "checkBackend" },
+            { id: 28, secId: 14, title: "API manzilini ko'rish", desc: "Joriy origin va API yo'llarini ko'rish.", tool: "apiInfo" },
+            { id: 29, secId: 15, title: "Sahifa sarlavhasi", desc: "Brauzer tab sarlavhasini o'zgartirish.", tool: "titleTool" },
+            { id: 30, secId: 15, title: "Meta tavsifni tekshirish", desc: "SEO description matnini ko'rish.", tool: "seoInfo" },
+            { id: 31, secId: 16, title: "Logotipni ko'rish", desc: "Henk logotipi va ranglarini ko'rish.", tool: "logoInfo" },
+            { id: 32, secId: 16, title: "Ekran o'lchami", desc: "Brauzer oynasi o'lchamini ko'rish.", tool: "screenInfo" },
+            { id: 33, secId: 17, title: "Yangi vazifa qo'shish", desc: "To-Do ro'yxatiga vazifa kiritish.", action: "focusTodo" },
+            { id: 34, secId: 17, title: "Bajarilganlarni tozalash", desc: "Belgilangan vazifalarni o'chirish.", action: "clearDoneTodos" },
+            { id: 35, secId: 18, title: "Tezkor qayd yozish", desc: "Shaxsiy qayd saqlash.", tool: "note" },
+            { id: 36, secId: 18, title: "Saqlangan qaydni ko'rish", desc: "Oxirgi qayd matnini ochish.", tool: "viewNote" },
+            { id: 37, secId: 19, title: "Havola ochish", desc: "URL manzilni yangi oynada ochish.", tool: "link" },
+            { id: 38, secId: 19, title: "Havolani nusxalash", desc: "Joriy sahifa linkini nusxalash.", action: "copyPageUrl" },
+            { id: 39, secId: 20, title: "Xotira hajmini ko'rish", desc: "Brauzer localStorage ma'lumotlari.", tool: "stats" },
+            { id: 40, secId: 20, title: "Barcha ma'lumotni o'chirish", desc: "Lokal ma'lumotlarni tozalash.", action: "resetLocalData" }
+        ];
 
-        // Render Sidebar Navigation (20 Sections)
-        function renderSidebar() {
-            const navList = document.getElementById('navList');
-            navList.innerHTML = `
-                <div class="nav-item ${currentSectionId === 'ALL' ? 'active' : ''}" onclick="selectSection('ALL')">
-                    <div class="nav-item-left"><span>🌌</span> <span>Barcha 20 ta Bo'lim</span></div>
-                    <span class="nav-count">100</span>
-                </div>
-            `;
+        const STORAGE_KEYS = {
+            posts: "henk_real_posts_v1",
+            todos: "henk_real_todos_v1",
+            author: "henk_real_author_v1",
+            note: "henk_real_note_v1"
+        };
 
-            henkEcosystem.forEach(sec => {
-                const isActive = currentSectionId === sec.id ? 'active' : '';
-                navList.innerHTML += `
-                    <div class="nav-item ${isActive}" onclick="selectSection(${sec.id})">
-                        <div class="nav-item-left"><span>${sec.icon}</span> <span>${sec.id}. ${sec.name}</span></div>
-                        <span class="nav-count">${sec.features.length}</span>
+        let selectedSectionId = null;
+
+        function loadState() {
+            const posts = JSON.parse(localStorage.getItem(STORAGE_KEYS.posts) || "null") || [
+                { id: 1, author: "Henk", text: "Henk platformasi ishga tushdi. 20 ta bo'lim va 40 ta funksiya tayyor.", likes: 1, time: "Bugun" }
+            ];
+            const todos = JSON.parse(localStorage.getItem(STORAGE_KEYS.todos) || "null") || [
+                { id: 1, text: "Render deployni tekshirish", done: false },
+                { id: 2, text: "Birinchi postni joylash", done: true }
+            ];
+            const author = localStorage.getItem(STORAGE_KEYS.author) || "";
+            const note = localStorage.getItem(STORAGE_KEYS.note) || "";
+            return { posts, todos, author, note };
+        }
+
+        function savePosts(posts) {
+            localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(posts));
+        }
+
+        function saveTodos(todos) {
+            localStorage.setItem(STORAGE_KEYS.todos, JSON.stringify(todos));
+        }
+
+        function renderSections() {
+            const list = document.getElementById("sectionList");
+            list.innerHTML = "";
+            SECTIONS.forEach(sec => {
+                const count = FEATURES.filter(f => f.secId === sec.id).length;
+                const btn = document.createElement("button");
+                btn.className = "sec-btn" + (selectedSectionId === sec.id ? " active" : "");
+                btn.innerHTML = `<span>${sec.id}. ${sec.name}</span><span class="badge">${count}</span>`;
+                btn.onclick = () => {
+                    selectedSectionId = sec.id;
+                    renderAll();
+                };
+                list.appendChild(btn);
+            });
+        }
+
+        function renderFeatures() {
+            const q = document.getElementById("searchInput").value.trim().toLowerCase();
+            const grid = document.getElementById("featuresGrid");
+            grid.innerHTML = "";
+
+            const filtered = FEATURES.filter(f => {
+                const sec = SECTIONS.find(s => s.id === f.secId);
+                const matchSec = selectedSectionId === null || f.secId === selectedSectionId;
+                const matchText = !q ||
+                    f.title.toLowerCase().includes(q) ||
+                    f.desc.toLowerCase().includes(q) ||
+                    sec.name.toLowerCase().includes(q);
+                return matchSec && matchText;
+            });
+
+            document.getElementById("activeCountBadge").textContent = `${filtered.length} / 40 funksiya`;
+
+            if (selectedSectionId === null) {
+                document.getElementById("currentTitle").textContent = "Barcha 20 ta bo'lim (40 ta funksiya)";
+                document.getElementById("currentDesc").textContent = "Har bir funksiyani bosib ishlatishingiz, post yozishingiz va vazifalarni saqlashingiz mumkin.";
+            } else {
+                const sec = SECTIONS.find(s => s.id === selectedSectionId);
+                document.getElementById("currentTitle").textContent = `${sec.id}-bo'lim: ${sec.name}`;
+                document.getElementById("currentDesc").textContent = sec.desc;
+            }
+
+            filtered.forEach(f => {
+                const sec = SECTIONS.find(s => s.id === f.secId);
+                const card = document.createElement("div");
+                card.className = "func-card";
+                card.innerHTML = `
+                    <div>
+                        <div class="func-top">
+                            <span class="func-num">#${f.id}</span>
+                            <span>${sec.name}</span>
+                        </div>
+                        <div class="func-title">${escapeHtml(f.title)}</div>
+                        <div class="func-desc">${escapeHtml(f.desc)}</div>
+                    </div>
+                    <div class="func-foot">
+                        <span class="status-tag">Ishlaydi</span>
+                        <button class="btn" onclick="runFeature(${f.id})">Ochish</button>
                     </div>
                 `;
+                grid.appendChild(card);
             });
         }
 
-        // Render Features Grid (up to 100 features)
-        function renderFeatures(filterText = '') {
-            const grid = document.getElementById('featuresGrid');
-            grid.innerHTML = '';
-            let count = 0;
+        function renderPosts() {
+            const { posts } = loadState();
+            const container = document.getElementById("postsList");
+            container.innerHTML = "";
 
-            const sectionsToRender = currentSectionId === 'ALL' 
-                ? henkEcosystem 
-                : henkEcosystem.filter(s => s.id === currentSectionId);
-
-            sectionsToRender.forEach(sec => {
-                sec.features.forEach(feat => {
-                    const matchText = (feat.title + ' ' + feat.info + ' ' + sec.name).toLowerCase();
-                    if (!filterText || matchText.includes(filterText.toLowerCase())) {
-                        count++;
-                        grid.innerHTML += `
-                            <div class="feature-card">
-                                <div>
-                                    <div class="f-top">
-                                        <span class="f-num">#${feat.num} • ${sec.name}</span>
-                                        <span class="f-status" title="Faol modul"></span>
-                                    </div>
-                                    <h3>${feat.title}</h3>
-                                    <p>${feat.info}</p>
-                                </div>
-                                <button class="f-action" onclick="launchFeature('${feat.title}', '${feat.info}', '${sec.name}')">
-                                    ⚡ Ishga tushirish
-                                </button>
-                            </div>
-                        `;
-                    }
-                });
+            posts.forEach(p => {
+                const div = document.createElement("div");
+                div.className = "post-item";
+                div.innerHTML = `
+                    <div class="post-meta">
+                        <strong>${escapeHtml(p.author || "Foydalanuvchi")}</strong>
+                        <span>${escapeHtml(p.time)}</span>
+                    </div>
+                    <div class="post-text">${escapeHtml(p.text)}</div>
+                    <div class="post-actions">
+                        <button class="btn" onclick="likePost(${p.id})">👍 ${p.likes}</button>
+                        <button class="btn" onclick="copyText(${JSON.stringify(p.text)})">Nusxalash</button>
+                        <button class="btn btn-danger" onclick="deletePost(${p.id})">O'chirish</button>
+                    </div>
+                `;
+                container.appendChild(div);
             });
-
-            document.getElementById('gridCounterTitle').innerText = `Ekotizim Funksiyalari (${count} ta faol)`;
         }
 
-        function selectSection(id) {
-            currentSectionId = id;
-            renderSidebar();
-            renderFeatures(document.getElementById('sectionSearch').value);
+        function renderTodos() {
+            const { todos } = loadState();
+            const list = document.getElementById("todoList");
+            list.innerHTML = "";
 
-            if (id === 'ALL') {
-                document.getElementById('activeSectionTitle').innerText = "Barcha Ekotizim Bo'limlari (20 ta Bo'lim / 100 ta Funksiya)";
-                document.getElementById('activeSectionDesc').innerText = "Henk — ijtimoiy tarmoq, Fintech, Sun'iy Intellekt, E-Commerce, Cloud Gaming va B2B yechimlarni birlashtiruvchi yagona raqamli ekotizim.";
-            } else {
-                const sec = henkEcosystem.find(s => s.id === id);
-                document.getElementById('activeSectionTitle').innerText = `${sec.icon} ${sec.id}-Bo'lim: ${sec.name}`;
-                document.getElementById('activeSectionDesc').innerText = sec.desc;
+            todos.forEach(t => {
+                const row = document.createElement("div");
+                row.className = "todo-item" + (t.done ? " done" : "");
+                row.innerHTML = `
+                    <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1;">
+                        <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo(${t.id})">
+                        <span>${escapeHtml(t.text)}</span>
+                    </label>
+                    <button class="btn btn-danger" onclick="deleteTodo(${t.id})">✕</button>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function addPost() {
+            const authorEl = document.getElementById("authorInput");
+            const textEl = document.getElementById("postTextarea");
+            const text = textEl.value.trim();
+            if (!text) return;
+
+            const author = authorEl.value.trim() || "Foydalanuvchi";
+            localStorage.setItem(STORAGE_KEYS.author, author);
+
+            const { posts } = loadState();
+            const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            posts.unshift({ id: Date.now(), author, text, likes: 0, time });
+            savePosts(posts);
+            textEl.value = "";
+            renderPosts();
+        }
+
+        function likePost(id) {
+            const { posts } = loadState();
+            const item = posts.find(p => p.id === id);
+            if (item) {
+                item.likes += 1;
+                savePosts(posts);
+                renderPosts();
             }
         }
 
-        function filterEcosystem() {
-            const val = document.getElementById('sectionSearch').value;
-            renderFeatures(val);
+        function deletePost(id) {
+            const { posts } = loadState();
+            savePosts(posts.filter(p => p.id !== id));
+            renderPosts();
         }
 
-        function launchFeature(title, info, sectionName) {
-            openModal(`⚡ ${title} (${sectionName})`, `${info}<br><br><strong style="color:#10b981;">Holat:</strong> API ulanish tayyor • Real-vaqt rejimida ishlamoqda.`);
+        function copyAllPosts() {
+            const { posts } = loadState();
+            const all = posts.map(p => `${p.author}: ${p.text}`).join("\n---\n");
+            copyText(all || "Postlar yo'q");
         }
 
-        // Composer Functions
-        function setComposerMode(mode, el) {
-            document.querySelectorAll('.c-tab').forEach(t => t.classList.remove('active'));
-            el.classList.add('active');
-            const input = document.getElementById('postInput');
-            if (mode === 'post') input.placeholder = "Henk tarmog'ida nima yangilik? AI yordamida post yarating...";
-            if (mode === 'market') input.placeholder = "Mahsulot nomi, narxi ($) va 1-Click Dropshipping tavsifini yozing...";
-            if (mode === 'pay') input.placeholder = "Qabul qiluvchi @username va o'tkazma summasini (USDT/USD) kiriting...";
-            if (mode === 'code') input.placeholder = "Henk Mini-App uchun HTML/JS kodingiz yoki g'oyangizni joylang...";
-        }
-
-        function addTag(tag) {
-            const input = document.getElementById('postInput');
-            input.value += (input.value ? ' ' : '') + tag;
-        }
-
-        function aiEnhancePost() {
-            const input = document.getElementById('postInput');
-            if (!input.value.trim()) {
-                input.value = "🚀 Henk Super-App bilan biznes va ijtimoiy hayotingizni yangi bosqichga olib chiqing! #HenkAI #Fintech";
-            } else {
-                input.value = "✨ [AI Optimallashtirilgan]: " + input.value + " — Henk Neural Hub orqali tasdiqlandi.";
-            }
-        }
-
-        function publishPost() {
-            const input = document.getElementById('postInput');
+        function addTodo() {
+            const input = document.getElementById("todoInput");
             const text = input.value.trim();
             if (!text) return;
 
-            const feed = document.getElementById('feedContainer');
-            const newPost = document.createElement('div');
-            newPost.className = 'feed-post';
-            newPost.innerHTML = `
-                <div class="post-header">
-                    <div class="post-author">
-                        <div class="avatar">SX</div>
-                        <div>
-                            <div style="font-weight: 700; font-size: 14px;">Shaxzod Xakimov <span style="color: var(--accent-blue);">✔</span></div>
-                            <div style="font-size: 11.5px; color: var(--text-muted);">Hozirgina • AI Smart Feed</div>
-                        </div>
+            const { todos } = loadState();
+            todos.unshift({ id: Date.now(), text, done: false });
+            saveTodos(todos);
+            input.value = "";
+            renderTodos();
+        }
+
+        function toggleTodo(id) {
+            const { todos } = loadState();
+            const item = todos.find(t => t.id === id);
+            if (item) {
+                item.done = !item.done;
+                saveTodos(todos);
+                renderTodos();
+            }
+        }
+
+        function deleteTodo(id) {
+            const { todos } = loadState();
+            saveTodos(todos.filter(t => t.id !== id));
+            renderTodos();
+        }
+
+        function clearDoneTodos() {
+            const { todos } = loadState();
+            saveTodos(todos.filter(t => !t.done));
+            renderTodos();
+        }
+
+        function runFeature(id) {
+            const f = FEATURES.find(x => x.id === id);
+            if (!f) return;
+
+            if (f.action === "focusPost") {
+                document.getElementById("postTextarea").focus();
+                document.getElementById("postTextarea").scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+            if (f.action === "copyAllPosts") return copyAllPosts();
+            if (f.action === "scrollTodos") {
+                document.getElementById("todoInput").scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+            if (f.action === "focusSearch") {
+                document.getElementById("searchInput").focus();
+                return;
+            }
+            if (f.action === "showAllSections") return showAllSections();
+            if (f.action === "downloadJson") return downloadJson();
+            if (f.action === "checkBackend") return checkBackend();
+            if (f.action === "focusTodo") {
+                document.getElementById("todoInput").focus();
+                document.getElementById("todoInput").scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+            if (f.action === "clearDoneTodos") return clearDoneTodos();
+            if (f.action === "copyPageUrl") return copyText(window.location.href);
+            if (f.action === "resetLocalData") return resetLocalData();
+
+            openToolModal(f.title, f.desc, f.tool);
+        }
+
+        function openToolModal(title, desc, tool) {
+            const { note, posts, todos } = loadState();
+            let bodyHtml = "";
+
+            if (tool === "profile") {
+                bodyHtml = `
+                    <input type="text" id="mAuthor" value="${escapeHtml(localStorage.getItem(STORAGE_KEYS.author) || "")}" placeholder="Ismingiz">
+                    <div style="margin-top:10px;"><button class="btn btn-grad" onclick="saveProfileFromModal()">Saqlash</button></div>
+                `;
+            } else if (tool === "note" || tool === "viewNote") {
+                bodyHtml = `
+                    <textarea id="mNote">${escapeHtml(note)}</textarea>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn btn-grad" onclick="saveNoteFromModal()">Qaydni saqlash</button>
+                        <button class="btn" onclick="copyText(document.getElementById('mNote').value)">Nusxalash</button>
                     </div>
-                    <span class="brand-badge">Yangi</span>
-                </div>
-                <div class="post-body">${text.replace(/</g, "&lt;")}</div>
-                <div class="post-actions">
-                    <span onclick="this.innerHTML='❤️ Yoqdi (1)'">🤍 Yoqdi (0)</span>
-                    <span>💬 Izoh</span>
-                    <span>🚀 Ulashish</span>
-                    <span style="color: var(--accent-emerald);" onclick="openModal('Tezkor Donat', 'Foydalanuvchiga 5 USDT yuborildi!')">💎 Donat</span>
-                </div>
-            `;
-            feed.prepend(newPost);
-            input.value = '';
+                `;
+            } else if (tool === "counter") {
+                bodyHtml = `
+                    <textarea id="mCountText" oninput="updateCounter()" placeholder="Matn kiriting..."></textarea>
+                    <p id="mCountOut" style="margin-top:8px; color:var(--text);">Belgilar: 0 | So'zlar: 0</p>
+                `;
+            } else if (tool === "calc") {
+                bodyHtml = `
+                    <div style="display:flex; gap:8px; margin-bottom:8px;">
+                        <input type="number" id="mNumA" placeholder="1-son" style="width:100%; padding:9px; border-radius:8px; border:1px solid var(--border); background:var(--bg-main); color:var(--text);">
+                        <input type="number" id="mNumB" placeholder="2-son" style="width:100%; padding:9px; border-radius:8px; border:1px solid var(--border); background:var(--bg-main); color:var(--text);">
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button class="btn" onclick="calcOp('+')">+</button>
+                        <button class="btn" onclick="calcOp('-')">-</button>
+                        <button class="btn" onclick="calcOp('*')">×</button>
+                        <button class="btn" onclick="calcOp('/')">÷</button>
+                    </div>
+                    <p id="mCalcRes" style="margin-top:10px; font-weight:700; color:var(--text);">Natija: —</p>
+                `;
+            } else if (tool === "quickPost") {
+                bodyHtml = `
+                    <textarea id="mQuickPost" placeholder="Qisqa post matni..."></textarea>
+                    <button class="btn btn-grad" onclick="publishFromModal()">Lentaga qo'shish</button>
+                `;
+            } else if (tool === "todo") {
+                bodyHtml = `
+                    <input type="text" id="mTodo" placeholder="Vazifa matni...">
+                    <div style="margin-top:10px;"><button class="btn btn-grad" onclick="addTodoFromModal()">Qo'shish</button></div>
+                `;
+            } else if (tool === "link") {
+                bodyHtml = `
+                    <input type="text" id="mUrl" placeholder="https://example.com">
+                    <div style="margin-top:10px;"><button class="btn btn-grad" onclick="openUrlFromModal()">Yangi oynada ochish</button></div>
+                `;
+            } else if (tool === "stats") {
+                bodyHtml = `<p style="color:var(--text);">Postlar: <strong>${posts.length}</strong> ta<br>Vazifalar: <strong>${todos.length}</strong> ta</p>`;
+            } else if (tool === "exportJson") {
+                const jsonStr = JSON.stringify({ posts, todos }, null, 2);
+                bodyHtml = `<textarea readonly style="min-height:140px;">${escapeHtml(jsonStr)}</textarea>
+                    <div style="margin-top:8px;"><button class="btn" onclick="copyText(document.querySelector('#modalBody textarea').value)">JSON nusxalash</button></div>`;
+            } else if (tool === "importJson") {
+                bodyHtml = `<textarea id="mImportJson" placeholder='{"posts":[],"todos":[]}'></textarea>
+                    <div style="margin-top:8px;"><button class="btn btn-grad" onclick="importJsonFromModal()">Tiklash</button></div>`;
+            } else if (tool === "apiInfo") {
+                bodyHtml = `<p style="color:var(--text);">Origin: <code>${escapeHtml(window.location.origin)}</code><br>Health endpoint: <code>/health</code></p>`;
+            } else if (tool === "titleTool") {
+                bodyHtml = `<input type="text" id="mTitle" value="${escapeHtml(document.title)}">
+                    <div style="margin-top:10px;"><button class="btn btn-grad" onclick="document.title=document.getElementById('mTitle').value.trim()||document.title; closeModal();">Saqlash</button></div>`;
+            } else if (tool === "seoInfo") {
+                const meta = document.querySelector('meta[name="description"]');
+                bodyHtml = `<p style="color:var(--text);">Description: ${escapeHtml(meta ? meta.content : "Yo'q")}</p>`;
+            } else if (tool === "logoInfo") {
+                bodyHtml = `<div style="display:flex; align-items:center; gap:12px;">
+                    <svg width="48" height="48" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <defs><linearGradient id="mGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2563eb"/><stop offset="55%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#10b981"/></linearGradient></defs>
+                        <rect width="64" height="64" rx="14" fill="#182032" stroke="#28354f"/>
+                        <path d="M17 15v34M43 15v34M17 42c6-13 15-23 23-23 4.5 0 6.5 3.5 4.8 8.2-1.8 4.8-11 8.8-18.8 12.8" fill="none" stroke="url(#mGrad)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span style="color:var(--text);">Henk SVG logotipi va favicon faol.</span>
+                </div>`;
+            } else if (tool === "screenInfo") {
+                bodyHtml = `<p style="color:var(--text);">Oyna: <strong>${window.innerWidth} × ${window.innerHeight} px</strong></p>`;
+            }
+
+            document.getElementById("modalTitle").textContent = title;
+            document.getElementById("modalDesc").textContent = desc;
+            document.getElementById("modalBody").innerHTML = bodyHtml;
+            document.getElementById("modalBg").style.display = "flex";
         }
 
-        // Fintech Simulation
-        function simulateTransfer() {
-            currentBalance += 250;
-            document.getElementById('walletDisplay').innerText = `$${currentBalance.toLocaleString('en-US', {minimumFractionDigits: 2})}`;
-            openModal('Henk Pay P2P', 'Hisobingizga +$250.00 Staking va P2P daromadi kelib tushdi!');
+        function saveProfileFromModal() {
+            const val = document.getElementById("mAuthor").value.trim();
+            localStorage.setItem(STORAGE_KEYS.author, val);
+            document.getElementById("authorInput").value = val;
+            closeModal();
         }
 
-        // AI Assistant Chat
-        function askHenkAI() {
-            const input = document.getElementById('aiPrompt');
-            const box = document.getElementById('aiChatBox');
-            const q = input.value.trim();
-            if (!q) return;
-
-            box.innerHTML += `<div class="ai-msg" style="background: #1e293b; align-self: flex-end;"><strong>Siz:</strong> ${q.replace(/</g, "&lt;")}</div>`;
-            input.value = '';
-
-            setTimeout(() => {
-                box.innerHTML += `<div class="ai-msg"><strong>Henk AI:</strong> "${q}" so'rovi bo'yicha 20 ta bo'lim tahlil qilindi. Barcha modullar maksimal daromad ($100B/oy) rejimida ishlashga tayyor!</div>`;
-                box.scrollTop = box.scrollHeight;
-            }, 400);
+        function saveNoteFromModal() {
+            localStorage.setItem(STORAGE_KEYS.note, document.getElementById("mNote").value);
+            closeModal();
         }
 
-        // Modal Controls
-        function openModal(title, desc) {
-            document.getElementById('modalTitle').innerText = title;
-            document.getElementById('modalDesc').innerHTML = desc;
-            document.getElementById('actionModal').style.display = 'flex';
+        function updateCounter() {
+            const txt = document.getElementById("mCountText").value;
+            const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+            document.getElementById("mCountOut").textContent = `Belgilar: ${txt.length} | So'zlar: ${words}`;
+        }
+
+        function calcOp(op) {
+            const a = parseFloat(document.getElementById("mNumA").value);
+            const b = parseFloat(document.getElementById("mNumB").value);
+            if (isNaN(a) || isNaN(b)) return;
+            let res = 0;
+            if (op === "+") res = a + b;
+            if (op === "-") res = a - b;
+            if (op === "*") res = a * b;
+            if (op === "/") res = b === 0 ? "0 ga bo'linmaydi" : a / b;
+            document.getElementById("mCalcRes").textContent = `Natija: ${res}`;
+        }
+
+        function publishFromModal() {
+            const txt = document.getElementById("mQuickPost").value.trim();
+            if (!txt) return;
+            document.getElementById("postTextarea").value = txt;
+            addPost();
+            closeModal();
+        }
+
+        function addTodoFromModal() {
+            const txt = document.getElementById("mTodo").value.trim();
+            if (!txt) return;
+            document.getElementById("todoInput").value = txt;
+            addTodo();
+            closeModal();
+        }
+
+        function openUrlFromModal() {
+            let url = document.getElementById("mUrl").value.trim();
+            if (!url) return;
+            if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        function importJsonFromModal() {
+            try {
+                const parsed = JSON.parse(document.getElementById("mImportJson").value);
+                if (Array.isArray(parsed.posts)) savePosts(parsed.posts);
+                if (Array.isArray(parsed.todos)) saveTodos(parsed.todos);
+                renderPosts();
+                renderTodos();
+                closeModal();
+            } catch {
+                alert("Noto'g'ri JSON format.");
+            }
+        }
+
+        function downloadJson() {
+            const data = JSON.stringify(loadState(), null, 2);
+            const blob = new Blob([data], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "henk-backup.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        async function checkBackend() {
+            try {
+                const res = await fetch("/health");
+                const data = await res.json();
+                alert("Backend javobi: " + JSON.stringify(data));
+            } catch {
+                alert("Backend (/health) hozircha ulanmagan (statik rejimda ishlayapti).");
+            }
+        }
+
+        function showAllSections() {
+            selectedSectionId = null;
+            document.getElementById("searchInput").value = "";
+            renderAll();
+        }
+
+        function resetLocalData() {
+            if (!confirm("Saqlangan postlar va vazifalar tozalanadi. Davom etasizmi?")) return;
+            Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+            renderPosts();
+            renderTodos();
+        }
+
+        function copyText(str) {
+            navigator.clipboard?.writeText(str);
         }
 
         function closeModal() {
-            document.getElementById('actionModal').style.display = 'none';
+            document.getElementById("modalBg").style.display = "none";
         }
 
-        // Initialize App
-        renderSidebar();
-        renderFeatures();
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, m => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[m]));
+        }
+
+        function renderAll() {
+            renderSections();
+            renderFeatures();
+        }
+
+        // Boshlang'ich yuklash
+        document.getElementById("authorInput").value = loadState().author;
+        renderAll();
+        renderPosts();
+        renderTodos();
     </script>
 </body>
 </html>
